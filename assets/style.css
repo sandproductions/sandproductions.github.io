@@ -330,9 +330,17 @@ footer p span { white-space: nowrap; }
   .hero-text { flex-direction: column; align-items: flex-start; gap: 22px; }
   .story h2 { font-size: 13vw; text-wrap: balance; }
   .story h2 span + span { margin-top: .22em; }
-  .end h2 { font-size: 17.5vw; line-height: .94; }
+  html:has(.works) { scroll-snap-type: y proximity; }
+  .end { height: auto; min-height: 100vh; margin-top: -2px; display: flex; align-items: flex-end; background: #181f15; scroll-snap-align: end; }
+  .end::after { background: linear-gradient(to bottom, #181f15, rgb(24 31 21 / .3) 34%, rgb(24 31 21 / .5) 52%, rgb(24 31 21 / .9)); }
+  .end-text { position: relative; width: 100%; padding-top: 30vh; padding-bottom: calc(var(--foot) + 36px); }
+  .end h2 { font-size: 10vw; line-height: 1.04; letter-spacing: -.045em; }
   .end h2 span { white-space: normal; }
-  .end h2 span + span { margin-top: .22em; }
+  .end h2 span + span { margin-top: .16em; }
+  .end .btn { font-size: 1.0625rem; padding: 16px 26px; margin-top: 26px; }
+  .js .end-text { transform: translateY(20px); transition: opacity .8s .15s var(--ease), transform .8s .15s var(--ease); }
+  .js .end:not(.now-on) .bg:nth-child(n) :is(img, video) { clip-path: none; transform: scale(1.06); opacity: 0; }
+  .strips .bg :is(img, video) { transition: transform 1.6s var(--ease), opacity 1s; transition-delay: 0s; }
   .strips .bg:nth-child(-n + 3), .strips .bg:nth-child(7) { display: none; }
   .do .pin::after { background: linear-gradient(to top, rgb(24 31 21 / .92), rgb(24 31 21 / .5) 55%, transparent); }
   .trio { grid-template-columns: 1fr; gap: 28px; }
@@ -345,6 +353,7 @@ footer p span { white-space: nowrap; }
   .act-head h2 { font-size: 17vw; }
   .contact h2 { font-size: 13vw; }
   .work::after { background: linear-gradient(to top, rgb(24 31 21 / .92), rgb(24 31 21 / .3) 52%, transparent 70%, rgb(24 31 21 / .55)); }
+  .work:has(+ .end)::after { background: linear-gradient(to top, #181f15, rgb(24 31 21 / .8) 16%, rgb(24 31 21 / .3) 52%, transparent 70%, rgb(24 31 21 / .55)); }
   .pick, .pick span { width: 100%; }
 }
 
@@ -357,6 +366,7 @@ footer p span { white-space: nowrap; }
   footer nav a { padding: 9px 0; }
 }
 
+@media (max-width: 360px) { body { --foot: 288px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html:has(.works) { scroll-snap-type: none; }
