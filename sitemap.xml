@@ -1,19 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sandproductions.com/</loc></url>
+  <url><loc>https://sandproductions.com/realisations/</loc></url>
+  <url><loc>https://sandproductions.com/a-propos/</loc></url>
   <url><loc>https://sandproductions.com/en/</loc></url>
-  <url><loc>https://sandproductions.com/films/borealys/</loc></url>
-  <url><loc>https://sandproductions.com/films/workleap/</loc></url>
-  <url><loc>https://sandproductions.com/films/harricana/</loc></url>
-  <url><loc>https://sandproductions.com/films/noemie-bouchard/</loc></url>
-  <url><loc>https://sandproductions.com/films/arcteryx/</loc></url>
-  <url><loc>https://sandproductions.com/films/tremblant/</loc></url>
-  <url><loc>https://sandproductions.com/films/emma-deguara/</loc></url>
-  <url><loc>https://sandproductions.com/en/films/borealys/</loc></url>
-  <url><loc>https://sandproductions.com/en/films/workleap/</loc></url>
-  <url><loc>https://sandproductions.com/en/films/harricana/</loc></url>
-  <url><loc>https://sandproductions.com/en/films/noemie-bouchard/</loc></url>
-  <url><loc>https://sandproductions.com/en/films/arcteryx/</loc></url>
-  <url><loc>https://sandproductions.com/en/films/tremblant/</loc></url>
-  <url><loc>https://sandproductions.com/en/films/emma-deguara/</loc></url>
+  <url><loc>https://sandproductions.com/en/work/</loc></url>
+  <url><loc>https://sandproductions.com/en/about/</loc></url>
 </urlset>

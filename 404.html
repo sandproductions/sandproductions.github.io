@@ -16,15 +16,16 @@
 <link rel="icon" href="/assets/icon-beige.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
   <a class="mark" href="/"><img src="/assets/logo-beige.svg" alt="SAND Productions" width="200" height="59"></a>
   <nav>
-    <a href="/#films">Films</a>
-    <a href="/#about">À propos</a>
-    <a href="/#contact">Contact</a>
+    <a href="/realisations/">Réalisations</a>
+    <a href="/a-propos/">À propos</a>
+    <a href="/#contact" data-ask>Contact</a>
     <a href="/en/" hreflang="en" lang="en">English</a>
   </nav>
 </header>
@@ -32,11 +33,31 @@
 <section class="lost"><h1>Cette page n’existe pas.</h1><p lang="en">This page doesn’t exist.</p><p><a class="btn" href="/">Retour à l’accueil</a></p></section>
 </main>
 <footer>
-  <img src="/assets/logo-primary-beige.svg" alt="SAND" width="150" height="110">
-  <p><a href="mailto:hello@sandproductions.com">hello@sandproductions.com</a></p>
-  <p><a href="https://www.instagram.com/sandrine__lessard/">Instagram</a></p>
-  <p>Montréal, Québec</p>
+  <a class="foot-logo" href="/"><img src="/assets/logo-beige.svg" alt="SAND Productions" width="200" height="59"></a>
+  <nav aria-label="Bas de page">
+    <div>
+    <a href="/realisations/">Réalisations</a>
+    <a href="/a-propos/">À propos</a>
+    <a href="/#contact" data-ask>Contact</a>
+    <a href="https://www.instagram.com/sandrine__lessard/">Instagram</a>
+    </div>
+    <a class="foot-mail" href="mailto:hello@sandproductions.com">hello@sandproductions.com</a>
+  </nav>
+  <p><span>© 2026</span> <span>SAND Productions,</span> <span>Montréal</span></p>
 </footer>
+<dialog class="sheet" id="sheet" aria-label="Prêt à documenter votre prochaine aventure ?">
+  <form id="form" action="mailto:hello@sandproductions.com" method="post" data-endpoint="" data-to="hello@sandproductions.com" data-subject="Projet de film" data-sent="Merci, votre message est envoyé." data-fail="Le message n’est pas parti. Écrivez à hello@sandproductions.com." novalidate>
+    <div class="bar"><i></i></div>
+    <button type="button" class="x" aria-label="Fermer"></button>
+    <fieldset class="step on"><legend>Quel type de film imaginez-vous ?</legend><div class="picks"><label class="pick"><input type="radio" name="kind" value="Documentaire" required><span>Documentaire</span></label><label class="pick"><input type="radio" name="kind" value="Épisode YouTube" required><span>Épisode YouTube</span></label><label class="pick"><input type="radio" name="kind" value="Couverture d’événement sportif" required><span>Couverture d’événement sportif</span></label><label class="pick"><input type="radio" name="kind" value="À définir ensemble" required><span>À définir ensemble</span></label></div></fieldset>
+    <fieldset class="step"><legend>Qui filmer, où, et vers quelle date ?</legend><textarea name="message" rows="3" aria-label="Qui filmer, où, et vers quelle date ?" required></textarea></fieldset>
+    <fieldset class="step"><legend>Quel est votre nom ?</legend><input name="name" autocomplete="name" aria-label="Quel est votre nom ?" required></fieldset>
+    <fieldset class="step"><legend>À quelle adresse vous répondre ?</legend><input name="email" type="email" autocomplete="email" aria-label="À quelle adresse vous répondre ?" required><p class="note">Votre application de courriel s’ouvrira avec le message déjà rédigé.</p></fieldset>
+    <div class="acts"><button type="button" class="back">Retour</button><button type="submit" class="btn" data-next="Continuer" data-send="Envoyer">Continuer</button></div>
+    <p class="done" role="status"></p>
+    <p class="or">Par courriel : <a href="mailto:hello@sandproductions.com">hello@sandproductions.com</a></p>
+  </form>
+</dialog>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

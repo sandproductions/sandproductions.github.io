@@ -4,6 +4,7 @@
 Modifier les textes ici, puis lancer :  python3 build.py
 """
 import json
+import re
 from html import escape
 from pathlib import Path
 
@@ -13,6 +14,7 @@ EMAIL = "hello@sandproductions.com"
 INSTAGRAM = "https://www.instagram.com/sandrine__lessard/"
 # Adresse d'un service de formulaire (ex. Formspree). Vide = le bouton ouvre un courriel déjà rempli.
 FORM_ENDPOINT = ""
+YEAR = 2026
 
 # Moment (en secondes) où chaque projet commence dans media/hero.mp4
 CHAPTERS = [("borealys", 0), ("workleap", 6.96), ("harricana", 10.88), ("noemie-bouchard", 14.79), ("arcteryx", 19.88), ("tremblant", 24.75), ("emma-deguara", 28.67)]
@@ -22,60 +24,60 @@ T = {
     "fr": dict(
         lang="fr", other="en", other_label="English", home="/", films="Films", about="À propos", contact="Contact",
         skip="Aller au contenu",
-        title="SAND Productions | Documentaires de marque à Montréal",
-        desc="Sandrine Lessard réalise des documentaires de marque sur des athlètes, des équipes et des entreprises. SAND Productions, Montréal.",
-        h1="Des documentaires de marque, tournés au cœur de l’action.",
-        cta="Parle-moi de ton projet", pause="Mettre la vidéo en pause", play="Lire la vidéo",
+        title="SAND Productions | Films et documentaires à Montréal",
+        desc="Sandrine Lessard réalise des films et des documentaires sur des athlètes, des équipes et des entreprises. SAND Productions, Montréal.",
+        h1="Des films tournés au cœur de l’action.",
+        foot="Bas de page", cta="Démarrer un projet", pause="Mettre la vidéo en pause", play="Lire la vidéo",
         chapters="Projets dans la vidéo",
-        films_h="Films",
-        films_p="Des athlètes, des équipes et des événements, suivis de près.",
-        soon_h="Bientôt : Erika Drolet",
-        soon_p="Une nouvelle athlète à suivre. Le film est en préparation.",
-        do_h="Ta marque a une histoire. Allons la filmer.",
-        do=[("Documentaire de marque", "Un film sur une personne, une équipe, une athlète ou un défi qui montre ce que ta marque défend. Je mène les entrevues, je tourne sur le terrain et je monte le film."),
-            ("Série et épisodes", "Une histoire racontée en plusieurs épisodes, pour que les gens s’attachent à ton univers et veuillent voir la suite."),
+        work="Réalisations", see="Voir les réalisations", clients="Clients",
+        story=("Vous avez une histoire à raconter.", "Allons la filmer."),
+        do_label="Services",
+        do=[("Documentaires", "Une personne, une équipe ou un défi qui montre ce que votre marque défend."),
+            ("Épisodes YouTube", "Une histoire en plusieurs épisodes. Le public s’attache et veut voir la suite."),
             ("Couverture d’événements sportifs", "Des capsules tournées, montées et livrées pendant que la course se déroule encore.")],
-        about_h="Je m’appelle Sandrine. SAND, c’est moi derrière la caméra.",
-        about_p=["Je suis filmmaker à Montréal. Je travaille avec des athlètes et avec des marques qui veulent raconter une vraie histoire plutôt qu’une publicité de plus.",
-                 "Mon point de départ, c’est la connexion : comprendre ton univers, bâtir la confiance et te rejoindre là où tu es dans ton élément. Quand un projet demande une plus grande équipe, je m’entoure d’autres vidéastes."],
-        about_alt="Sandrine Lessard filme une athlète à la ligne d’arrivée de l’Ironman 70.3 Mont-Tremblant",
-        contact_h="Parle-moi de ton projet",
-        contact_p="Quelques lignes suffisent. Tu peux aussi m’écrire directement à",
-        name="Nom", email="Courriel", kind="Type de projet", message="Ton projet",
-        kinds=["Documentaire de marque", "Série et épisodes", "Couverture d’événement sportif", "Autre"],
-        hint="Qui on filme, où, et vers quelle date ?",
-        send="Envoyer", mail_note="Le bouton ouvre ton application de courriel, avec ton message déjà écrit.",
-        sent="Merci, ton message est envoyé.", fail="Le message n’est pas parti. Écris-moi à " + EMAIL + ".",
-        next="Film suivant", back="Tous les films", watch="Voir le documentaire", photo="",
+        about_name="Sandrine Lessard", about_role="Réalisatrice et fondatrice de SAND Productions, Montréal",
+        about_big=["Connecter.", "S’aligner.", "Créer."],
+        about_line="Ensuite, nous partirons à l’aventure pour documenter vos projets, vous faire rayonner et vous rapprocher de votre public.",
+        about_desc="SAND Productions, fondée par Sandrine Lessard à Montréal, documente les projets de marques, d’athlètes et d’organisations sportives.",
+        act_h="En action.", act_p="Dans les bois, au bord de la piste ou en mer, toujours au plus près de l’histoire.",
+        about_alt="Sandrine Lessard, appareil photo en main, à bord d’un bateau devant des montagnes",
+        contact_h="Prêt à documenter votre prochaine aventure ?",
+        contact_p="Tout commence par une conversation.",
+        start="Démarrer un projet", or_mail="Par courriel :", close="Fermer", nxt="Continuer", prev="Retour",
+        q=["Quel type de film imaginez-vous ?", "Qui filmer, où, et vers quelle date ?", "Quel est votre nom ?", "À quelle adresse vous répondre ?"],
+        kinds=["Documentaire", "Épisode YouTube", "Couverture d’événement sportif", "À définir ensemble"],
+        send="Envoyer", mail_note="Votre application de courriel s’ouvrira avec le message déjà rédigé.",
+        sent="Merci, votre message est envoyé.", fail="Le message n’est pas parti. Écrivez à " + EMAIL + ".",
+        next="Film suivant", back="Toutes les réalisations", watch="Voir le documentaire", play_film="Voir le film", play_clips="Voir les extraits", play_clip="Voir l’extrait", play_ep="Voir l’épisode", teaser="Teaser", recap="Récapitulatif", clip="Extrait",
         subject="Projet de film", notfound="Cette page n’existe pas.", gohome="Retour à l’accueil"),
     "en": dict(
         lang="en", other="fr", other_label="Français", home="/en/", films="Films", about="About", contact="Contact",
         skip="Skip to content",
-        title="SAND Productions | Branded documentaries in Montreal",
-        desc="Sandrine Lessard directs branded documentaries about athletes, teams and companies. SAND Productions, Montreal.",
-        h1="Branded documentaries, shot in the middle of the action.",
-        cta="Tell me about your project", pause="Pause video", play="Play video",
+        title="SAND Productions | Films and documentaries in Montreal",
+        desc="Sandrine Lessard directs films and documentaries about athletes, teams and companies. SAND Productions, Montreal.",
+        h1="Films shot in the middle of the action.",
+        foot="Footer", cta="Start a project", pause="Pause video", play="Play video",
         chapters="Projects in the video",
-        films_h="Films",
-        films_p="Athletes, teams and events, followed up close.",
-        soon_h="Coming soon: Erika Drolet",
-        soon_p="A new athlete to follow. The film is in the works.",
-        do_h="Your brand has a story. Let’s go film it.",
-        do=[("Branded documentary", "A film about a person, a team, an athlete or a challenge that shows what your brand stands for. I run the interviews, shoot in the field and edit the film."),
-            ("Series and episodes", "One story told over several episodes, so people get attached to your world and want to see what happens next."),
+        work="Work", see="See the work", clients="Clients",
+        story=("You have a story to tell.", "Let’s go film it."),
+        do_label="Services",
+        do=[("Documentaries", "A person, a team or a challenge that shows what your brand stands for."),
+            ("YouTube episodes", "One story over several episodes. People get attached, and want to see what happens next."),
             ("Sports event coverage", "Short films shot, edited and delivered while the race is still running.")],
-        about_h="I’m Sandrine. SAND is me, behind the camera.",
-        about_p=["I’m a filmmaker based in Montreal. I work with athletes, and with brands that would rather tell a true story than make another ad.",
-                 "I start with connection: understanding your world, building trust and meeting you where you’re in your element. When a project needs a bigger crew, I bring in other filmmakers."],
-        about_alt="Sandrine Lessard filming an athlete at the Ironman 70.3 Mont-Tremblant finish line",
-        contact_h="Tell me about your project",
-        contact_p="A few lines are enough. You can also write to me directly at",
-        name="Name", email="Email", kind="Type of project", message="Your project",
-        kinds=["Branded documentary", "Series and episodes", "Sports event coverage", "Other"],
-        hint="Who are we filming, where, and around what date?",
-        send="Send", mail_note="The button opens your email app with your message already written.",
-        sent="Thank you, your message was sent.", fail="The message did not go through. Write to me at " + EMAIL + ".",
-        next="Next film", back="All films", watch="Watch the documentary", photo="",
+        about_name="Sandrine Lessard", about_role="Director and founder of SAND Productions, Montreal",
+        about_big=["Connect.", "Align.", "Create."],
+        about_line="Then we’ll head out on the adventure to document your projects, help you shine and bring you closer to your audience.",
+        about_desc="SAND Productions, founded by Sandrine Lessard in Montreal, documents the projects of brands, athletes and sports organizations.",
+        act_h="In action.", act_p="In the woods, by the track or out at sea, always close to the story.",
+        about_alt="Sandrine Lessard holding a camera aboard a boat, mountains behind",
+        contact_h="Ready to document your next adventure?",
+        contact_p="It all starts with a conversation.",
+        start="Start a project", or_mail="By email:", close="Close", nxt="Continue", prev="Back",
+        q=["What kind of film do you have in mind?", "Who to film, where, and around what date?", "What is your name?", "Which email should we reply to?"],
+        kinds=["Documentary", "YouTube episode", "Sports event coverage", "To be defined together"],
+        send="Send", mail_note="Your email app will open with your message already written.",
+        sent="Thank you, your message was sent.", fail="The message did not go through. Please write to " + EMAIL + ".",
+        next="Next film", back="All work", watch="Watch the documentary", play_film="Watch the film", play_clips="Watch the clips", play_clip="Watch the clip", play_ep="Watch the episode", teaser="Teaser", recap="Recap", clip="Clip",
         subject="Film project", notfound="This page doesn’t exist.", gohome="Back to home"),
 }
 
@@ -83,17 +85,17 @@ T = {
 FILMS = [
     dict(slug="borealys", name="Boréalys by UTMB", shape="wide",
          kind=dict(fr="Événement sportif", en="Sports event"),
-         line=dict(fr="Du départ dans le noir à la ligne d’arrivée en plein jour.",
-                   en="From a start in the dark to the finish line in broad daylight."),
-         body=dict(fr=["Pour Boréalys by UTMB, à Mont-Tremblant, j’ai tourné pendant trois jours. Il fait encore nuit quand les coureurs du 100 km se rassemblent sous l’arche, lampe frontale sur la tête. Je les retrouve ensuite au sommet, puis à l’arrivée.",
+         line=dict(fr="Du contenu créé en direct : tourné, monté et publié le jour même de la course.",
+                   en="Content created live: shot, edited and published on race day."),
+         body=dict(fr=["Trois jours de tournage à Mont-Tremblant pour Boréalys by UTMB. Il fait encore nuit quand les coureurs du 100 km se rassemblent sous l’arche, lampe frontale sur la tête. La caméra les retrouve ensuite au sommet, puis à l’arrivée.",
                        "Les capsules ont été tournées, montées et livrées en quelques heures, pour que le public suive l’aventure pendant qu’elle se déroulait."],
-                   en=["For Boréalys by UTMB, in Mont-Tremblant, I filmed for three days. It is still night when the 100 km runners gather under the arch, headlamps on. I meet them again at the summit, then at the finish.",
+                   en=["Three days of filming in Mont-Tremblant for Boréalys by UTMB. It is still night when the 100 km runners gather under the arch, headlamps on. The camera meets them again at the summit, then at the finish.",
                        "The short films were shot, edited and delivered within hours, so the public could follow the adventure as it unfolded."]),
          videos=[("borealys-depart", "Le départ", "The start"), ("borealys-parcours", "Au sommet", "At the summit"), ("borealys-arrivee", "L’arrivée", "The finish")]),
     dict(slug="workleap", name="Workleap", shape="wide",
          kind=dict(fr="Documentaire de marque", en="Branded documentary"),
-         line=dict(fr="Une invitation du patron, et toute une équipe au Marathon de Montréal.",
-                   en="One invitation from the boss, and a whole team at the Montreal Marathon."),
+         line=dict(fr="Le fondateur Simon De Baene entraîne son équipe jusqu’au marathon. Un portrait de la culture d’entreprise en mouvement.",
+                   en="Founder Simon De Baene rallies his team to run a marathon. A portrait of company culture in motion."),
          body=dict(fr=["Une invitation lancée par Simon De Baene devient un mouvement collectif : courir le Marathon de Montréal.",
                        "Le film raconte l’aventure humaine derrière le défi et ce qu’elle révèle de la culture de Workleap : l’entraide, le dépassement de soi et la force du groupe."],
                    en=["An invitation from Simon De Baene turns into a collective movement: running the Montreal Marathon.",
@@ -101,62 +103,106 @@ FILMS = [
          video="workleap"),
     dict(slug="harricana", name="Ultra-Trail Harricana", shape="wide",
          kind=dict(fr="Documentaire", en="Documentary"),
-         line=dict(fr="Une journée avec l’équipe médicale qui veille sur les coureurs.",
-                   en="A day with the medical team watching over the runners."),
-         body=dict(fr=["À l’Ultra-Trail Harricana, dans Charlevoix, j’ai suivi les interventions de Montagne Explore sur le terrain : une piqûre de guêpe, un genou à bander, un coude disloqué au bas d’un pont.",
+         line=dict(fr="Dans les coulisses d’un événement sportif de haut niveau, avec l’équipe médicale qui veille sur les coureurs.",
+                   en="Behind the scenes of a top-level sports event, with the medical team watching over the runners."),
+         body=dict(fr=["À l’Ultra-Trail Harricana, dans Charlevoix, la caméra suit les interventions de Montagne Explore sur le terrain : une piqûre de guêpe, un genou à bander, un coude disloqué au bas d’un pont.",
                        "Le film montre une expertise essentielle à travers les gestes et les gens qui la portent."],
-                   en=["At Ultra-Trail Harricana, in Charlevoix, I followed the Montagne Explore team on call: a wasp sting, a knee to wrap, a dislocated elbow at the bottom of a bridge.",
+                   en=["At Ultra-Trail Harricana, in Charlevoix, the camera follows the Montagne Explore team on call: a wasp sting, a knee to wrap, a dislocated elbow at the bottom of a bridge.",
                        "The film shows an essential expertise through the hands and the people behind it."]),
          video="harricana"),
     dict(slug="noemie-bouchard", name="Noémie Bouchard", shape="wide",
          kind=dict(fr="Documentaire", en="Documentary"),
          line=dict(fr="Son Ironman 70.3 à Tremblant, de la préparation aux bras de sa famille.",
                    en="Her Ironman 70.3 in Tremblant, from training to her family’s arms."),
-         body=dict(fr=["J’ai suivi l’athlète Noémie Bouchard dans son parcours vers l’Ironman 70.3 de Tremblant, de sa préparation à la ligne d’arrivée, entourée de sa famille.",
+         body=dict(fr=["Le film suit l’athlète Noémie Bouchard dans son parcours vers l’Ironman 70.3 de Tremblant, de sa préparation à la ligne d’arrivée, entourée de sa famille.",
                        "Le projet comprend un documentaire publié sur YouTube et deux courtes vidéos récapitulatives pour ses réseaux sociaux."],
-                   en=["I followed athlete Noémie Bouchard on her way to the Ironman 70.3 in Tremblant, from training to the finish line, surrounded by her family.",
+                   en=["The film follows athlete Noémie Bouchard on her way to the Ironman 70.3 in Tremblant, from training to the finish line, surrounded by her family.",
                        "The project includes a documentary published on YouTube and two short recap videos for her social media."]),
          video="noemie-bouchard", youtube="7lxmwqhYYbE"),
     dict(slug="arcteryx", name="Arc’teryx", shape="tall",
          kind=dict(fr="Événement sportif", en="Sports event"),
-         line=dict(fr="La Classique, à Mont-Tremblant, de l’automne au village à la neige au sommet.",
-                   en="La Classique in Mont-Tremblant, from autumn in the village to snow at the summit."),
-         body=dict(fr=["Au départ de La Classique, le village est encore aux couleurs de l’automne. Au sommet, les coureurs traversent la neige.",
-                       "J’ai suivi la course à pied et en mouvement, avec des plans verticaux pensés pour les réseaux sociaux."],
-                   en=["At the start of La Classique, the village is still in autumn colours. At the summit, runners are crossing snow.",
-                       "I followed the race on foot and on the move, with vertical shots made for social media."]),
+         line=dict(fr="Suivre les athlètes d’Arc’teryx lors de La Classique Tremblant.",
+                   en="Following Arc’teryx athletes at La Classique Tremblant."),
+         body=dict(fr=["Au départ, le village est encore aux couleurs de l’automne. Au sommet, les athlètes traversent la neige.",
+                       "Le mandat : rester à leur hauteur, à pied et en mouvement, avec des plans verticaux pensés pour les réseaux sociaux."],
+                   en=["At the start, the village is still in autumn colours. At the summit, the athletes are crossing snow.",
+                       "The brief: keep pace with them, on foot and on the move, with vertical shots made for social media."]),
          loops=["arcteryx-08", "arcteryx-12", "arcteryx-10"]),
     dict(slug="tremblant", name="Tremblant", shape="tall",
          kind=dict(fr="Événement sportif", en="Sports event"),
-         line=dict(fr="Du village aux sentiers, une course d’échauffement au pied de la montagne.",
-                   en="From the village to the trails, a warm-up run at the foot of the mountain."),
-         body=dict(fr=["À Mont-Tremblant, j’ai suivi les coureurs du shakeout run de Boréalys : le départ au village, les sentiers en forêt, les rires et les accolades.",
+         line=dict(fr="Promouvoir le shakeout run de Boréalys et faire monter l’engouement avant la grande course.",
+                   en="Promoting the Boréalys shakeout run and building excitement ahead of the big race."),
+         body=dict(fr=["À Mont-Tremblant, la caméra suit les coureurs du shakeout run de Boréalys : le départ au village, les sentiers en forêt, les rires et les accolades.",
                        "Un récapitulatif vertical d’une trentaine de secondes, pensé pour les réseaux sociaux."],
-                   en=["In Mont-Tremblant, I followed the runners of the Boréalys shakeout run: the start in the village, the forest trails, the laughs and the hugs.",
+                   en=["In Mont-Tremblant, the camera follows the runners of the Boréalys shakeout run: the start in the village, the forest trails, the laughs and the hugs.",
                        "A vertical recap of about thirty seconds, made for social media."]),
-         video="tremblant"),
+         video="tremblant", button="play_clip"),
     dict(slug="emma-deguara", name="Emma Deguara", shape="wide",
-         kind=dict(fr="Série documentaire", en="Documentary series"),
-         line=dict(fr="Après l’Everest, elle va à la rencontre des filles dans les écoles.",
-                   en="After Everest, she goes to meet girls in their schools."),
-         body=dict(fr=["Emma Deguara a atteint le sommet de l’Everest. Avec la tournée « À chacune son sommet » et Fillactive, elle va maintenant dans les écoles parler de défis, de peur et de confiance.",
-                       "Je la suis au quotidien : la course du matin dans la neige, la route, puis la scène devant les élèves."],
-                   en=["Emma Deguara has stood on the summit of Everest. With Fillactive and the “À chacune son sommet” tour, she now visits schools to talk about challenge, fear and confidence.",
-                       "I follow her through the day: a morning run in the snow, the drive, then the stage in front of the students."]),
-         stills=["emma-deguara", "emma-conference"]),
+         kind=dict(fr="Épisode YouTube", en="YouTube episode"),
+         line=dict(fr="L’alpiniste lance sa chaîne YouTube et nous embarque avec elle dans ses prochaines grandes aventures.",
+                   en="The mountaineer launches her YouTube channel and takes us with her on her next great adventures."),
+         body=dict(fr=["Emma Deguara a atteint le sommet de l’Everest. Sur sa chaîne YouTube, elle ouvre maintenant les portes de son quotidien et nous emmène vers ses prochains grands projets.",
+                       "La caméra la suit de près : la course du matin dans la neige, la route, puis la scène devant les élèves de la tournée « À chacune son sommet », avec Fillactive."],
+                   en=["Emma Deguara has stood on the summit of Everest. On her YouTube channel, she now opens the door to her daily life and takes us toward her next big projects.",
+                       "The camera follows her up close: a morning run in the snow, the drive, then the stage in front of students on the “À chacune son sommet” tour, with Fillactive."]),
+         video="emma-teaser", youtube="n5O5qZLPawM", button="play_ep", labels=("play_ep", "teaser")),
 ]
 BY = {f["slug"]: f for f in FILMS}
 
 
 def url(l, slug=None):
     base = "/" if l == "fr" else "/en/"
+    if slug == "@work":
+        return base + ("realisations/" if l == "fr" else "work/")
+    if slug == "@about":
+        return base + ("a-propos/" if l == "fr" else "about/")
     return base + (f"films/{slug}/" if slug else "")
+
+
+def scene(s, cls=""):
+    """Extrait plein écran : version verticale sur téléphone, chargé seulement à l'approche."""
+    return (f'<div class="bg {cls}"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/{s}-m.jpg">'
+            f'<img src="/media/scenes/{s}.jpg" alt="" loading="lazy"></picture>'
+            f'<video muted playsinline loop preload="none" data-src="/media/scenes/{s}.mp4" data-m="/media/scenes/{s}-m.mp4" aria-hidden="true" tabindex="-1"></video></div>')
+
+
+def sheet(l):
+    """Le formulaire, une question à la fois, offert sur toutes les pages."""
+    t = T[l]
+    kinds = "".join(f'<label class="pick"><input type="radio" name="kind" value="{k}" required><span>{k}</span></label>' for k in t["kinds"])
+    q = t["q"]
+    return f"""<dialog class="sheet" id="sheet" aria-label="{t['contact_h']}">
+  <form id="form" action="{FORM_ENDPOINT or 'mailto:' + EMAIL}" method="post" data-endpoint="{FORM_ENDPOINT}" data-to="{EMAIL}" data-subject="{t['subject']}" data-sent="{t['sent']}" data-fail="{t['fail']}" novalidate>
+    <div class="bar"><i></i></div>
+    <button type="button" class="x" aria-label="{t['close']}"></button>
+    <fieldset class="step on"><legend>{q[0]}</legend><div class="picks">{kinds}</div></fieldset>
+    <fieldset class="step"><legend>{q[1]}</legend><textarea name="message" rows="3" aria-label="{q[1]}" required></textarea></fieldset>
+    <fieldset class="step"><legend>{q[2]}</legend><input name="name" autocomplete="name" aria-label="{q[2]}" required></fieldset>
+    <fieldset class="step"><legend>{q[3]}</legend><input name="email" type="email" autocomplete="email" aria-label="{q[3]}" required><p class="note">{'' if FORM_ENDPOINT else t['mail_note']}</p></fieldset>
+    <div class="acts"><button type="button" class="back">{t['prev']}</button><button type="submit" class="btn" data-next="{t['nxt']}" data-send="{t['send']}">{t['nxt']}</button></div>
+    <p class="done" role="status"></p>
+    <p class="or">{t['or_mail']} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  </form>
+</dialog>"""
+
+
+def finale(l, s):
+    t = T[l]
+    return f"""<section class="contact" id="contact" data-track>
+  {scene(s)}
+  <div class="contact-text">
+    <h2 class="rise">{t['contact_h']}</h2>
+    <p class="rise">{t['contact_p']}</p>
+    <a class="btn rise" href="mailto:{EMAIL}" data-ask>{t['start']}</a>
+  </div>
+</section>"""
 
 
 def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls=""):
     t = T[l]
     alt = url(t["other"], slug)
     home = t["home"]
+    cur = lambda x: ' aria-current="page"' if slug == x else ""
     html = f"""<!doctype html>
 <html lang="{l}">
 <head>
@@ -175,15 +221,16 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
 <link rel="icon" href="/assets/icon-beige.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top">
   <a class="mark" href="{home}"><img src="/assets/logo-beige.svg" alt="SAND Productions" width="200" height="59"></a>
   <nav>
-    <a href="{home}#films">{t['films']}</a>
-    <a href="{home}#about">{t['about']}</a>
-    <a href="{home}#contact">{t['contact']}</a>
+    <a href="{url(l, '@work')}"{cur('@work')}>{t['work']}</a>
+    <a href="{url(l, '@about')}"{cur('@about')}>{t['about']}</a>
+    <a href="{home}#contact" data-ask>{t['contact']}</a>
     <a href="{alt}" hreflang="{t['other']}" lang="{t['other']}">{t['other_label']}</a>
   </nav>
 </header>
@@ -191,41 +238,49 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
 {body}
 </main>
 <footer>
-  <img src="/assets/logo-primary-beige.svg" alt="SAND" width="150" height="110">
-  <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-  <p><a href="{INSTAGRAM}">Instagram</a></p>
-  <p>Montréal, Québec</p>
+  <a class="foot-logo" href="{home}"><img src="/assets/logo-beige.svg" alt="SAND Productions" width="200" height="59"></a>
+  <nav aria-label="{t['foot']}">
+    <div>
+    <a href="{url(l, '@work')}"{cur('@work')}>{t['work']}</a>
+    <a href="{url(l, '@about')}"{cur('@about')}>{t['about']}</a>
+    <a href="{home}#contact" data-ask>{t['contact']}</a>
+    <a href="{INSTAGRAM}">Instagram</a>
+    </div>
+    <a class="foot-mail" href="mailto:{EMAIL}">{EMAIL}</a>
+  </nav>
+  <p><span>© {YEAR}</span> <span>SAND Productions,</span> <span>Montréal</span></p>
 </footer>
+{sheet(l)}
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
 """
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
+    if l == "fr":  # espace insécable avant : ? ! ; pour ne jamais les laisser seuls en début de ligne
+        html = re.sub(r">[^<]+<", lambda m: re.sub(r"(?<=\S) (?=[:?!;](?:\s|<|$))", "\u00a0", m[0]), html)
     out.write_text(html, encoding="utf-8")
 
 
-def card(l, f):
-    s = f["slug"]
-    start = dict(CHAPTERS)[s]
-    keys = [c[1] for c in CHAPTERS] + [HERO_END]
-    end = keys[keys.index(start) + 1]
-    return f"""    <li class="film {f['shape']} f-{s}">
-      <a href="{url(l, s)}">
-        <span class="frame"><img src="/media/img/{s}.jpg" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="/media/clips/{s}.mp4"></video></span>
-        <h3>{f['name']}</h3>
-        <p>{f['line'][l]}</p>
-      </a>
-    </li>"""
+def strip(s):
+    """Une bande verticale du mur final, toujours avec la version verticale."""
+    v = f"/media/scenes/{s}-m"
+    return (f'<div class="bg"><img src="{v}.jpg" alt="" loading="lazy">'
+            f'<video muted playsinline loop preload="none" data-src="{v}.mp4" data-m="{v}.mp4" tabindex="-1"></video></div>')
+
+
+LOGOS = [("northface", "The North Face", 127), ("arcteryx", "Arc’teryx", 127), ("workleap", "Workleap", 168), ("borealys", "Boréalys Mont-Tremblant by UTMB", 127),
+         ("harricana", "Événements Harricana", 183), ("tremblant", "Tremblant", 161), ("matelibre", "Mate Libre", 112), ("idolem", "Idolem", 127)]
 
 
 def home(l):
     t = T[l]
     chapters = "\n".join(
-        f'      <li><button type="button" data-start="{start}" data-href="{url(l, s)}">{BY[s]["name"]}</button></li>'
+        f'      <li><button type="button" data-start="{start}">{BY[s]["name"]}</button></li>'
         for s, start in CHAPTERS)
-    does = "\n".join(f"    <div><h3>{a}</h3><p>{b}</p></div>" for a, b in t["do"])
-    opts = "".join(f"<option>{k}</option>" for k in t["kinds"])
+    logos = "\n".join(f'    <li><img src="/media/logos/{f}.png" alt="{n}" style="width:{w}px"></li>' for f, n, w in LOGOS)
+    ghost = re.sub(r'alt="[^"]*"', 'alt=""', logos)
+    does = "\n".join(f'      <li><button type="button"><h3>{a}</h3></button><p>{b}</p></li>' for a, b in t["do"])
     body = f"""<section class="hero">
   <video id="hero" muted playsinline loop autoplay preload="auto" poster="/media/img/hero.jpg" data-end="{HERO_END}" aria-hidden="true" tabindex="-1">
     <source src="/media/hero-mobile.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
@@ -233,7 +288,7 @@ def home(l):
   </video>
   <div class="hero-text">
     <h1>{t['h1']}</h1>
-    <a class="btn" href="#contact">{t['cta']}</a>
+    <a class="btn" href="{url(l, '@work')}">{t['see']}</a>
   </div>
   <div class="reel">
     <ol id="chapters" aria-label="{t['chapters']}">
@@ -243,92 +298,169 @@ def home(l):
   </div>
 </section>
 
-<section class="films" id="films">
-  <div class="intro"><h2>{t['films_h']}</h2><p>{t['films_p']}</p></div>
+<section class="clients" aria-label="{t['clients']}">
+  <div class="belt">
   <ul>
-{chr(10).join(card(l, f) for f in FILMS)}
-    <li class="soon"><h3>{t['soon_h']}</h3><p>{t['soon_p']}</p></li>
+{logos}
   </ul>
+  <ul aria-hidden="true">
+{ghost}
+  </ul>
+  <ul aria-hidden="true">
+{ghost}
+  </ul>
+  </div>
 </section>
 
-<section class="do">
-  <h2>{t['do_h']}</h2>
-  <div class="do-list">
+<section class="story" data-track>
+  <div class="pin">
+    {scene("noemie-bouchard")}
+    <h2><span>{t['story'][0]}</span> <span>{t['story'][1]}</span></h2>
+  </div>
+</section>
+
+<section class="do" data-track aria-label="{t['do_label']}">
+  <div class="pin">
+    {scene("workleap", "on")}
+    {scene("emma-deguara")}
+    {scene("borealys")}
+    <ol>
 {does}
+    </ol>
   </div>
 </section>
 
-<section class="about" id="about">
-  <img src="/media/img/sandrine.jpg" alt="{t['about_alt']}" loading="lazy">
-  <div>
-    <h2>{t['about_h']}</h2>
-    {''.join(f'<p>{p}</p>' for p in t['about_p'])}
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div>
-    <h2>{t['contact_h']}</h2>
-    <p>{t['contact_p']} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-  </div>
-  <form id="form" action="{FORM_ENDPOINT or 'mailto:' + EMAIL}" method="post" data-endpoint="{FORM_ENDPOINT}" data-to="{EMAIL}" data-subject="{t['subject']}" data-sent="{t['sent']}" data-fail="{t['fail']}">
-    <label>{t['name']}<input name="name" autocomplete="name" required></label>
-    <label>{t['email']}<input name="email" type="email" autocomplete="email" required></label>
-    <label>{t['kind']}<select name="kind">{opts}</select></label>
-    <label>{t['message']}<textarea name="message" rows="5" placeholder="{t['hint']}" required></textarea></label>
-    <button class="btn" type="submit">{t['send']}</button>
-    <p class="note" role="status">{'' if FORM_ENDPOINT else t['mail_note']}</p>
-  </form>
-</section>"""
+{finale(l, "tremblant")}"""
     page(l, "index.html" if l == "fr" else "en/index.html", t["title"], t["desc"], body, cls="home")
 
 
-def film(l, i, f):
-    t, s = T[l], f["slug"]
-    nxt = FILMS[(i + 1) % len(FILMS)]
-    media = ""
+# Page À propos : Sandrine en action. (fichier, vidéo ou photo, légende, description)
+ACTION = [
+    ("foret", True, dict(fr="En forêt", en="In the woods"), dict(fr="Sandrine court dans une pinède, caméra en main, à côté d’un coureur", en="Sandrine running through a pine forest, camera in hand, beside a runner")),
+    ("gym", True, dict(fr="Au gym", en="At the gym"), dict(fr="Sandrine filme un entraînement, debout sur des caissons de bois", en="Sandrine filming a workout, standing on stacked wooden boxes")),
+    ("arrivee", True, dict(fr="À la ligne d’arrivée", en="At the finish line"), dict(fr="Sandrine attend une athlète à l’arrivée de l’Ironman 70.3", en="Sandrine waiting for an athlete at the Ironman 70.3 finish")),
+    ("piste", True, dict(fr="Sur la piste", en="On the track"), dict(fr="Sandrine court sur une piste d’athlétisme en filmant un coureur", en="Sandrine running on a track while filming a runner")),
+    ("entrevue", True, dict(fr="En entrevue", en="In an interview"), dict(fr="Sandrine mène une entrevue, assise près des caméras", en="Sandrine leading an interview, seated beside the cameras")),
+    ("mer", False, dict(fr="En mer", en="At sea"), dict(fr="Sandrine, appareil photo en main, à bord d’un bateau devant des montagnes", en="Sandrine holding a camera aboard a boat, mountains behind")),
+]
+
+
+def action(l):
+    """Bande verticale 9:16 : elle glisse avec le défilement sur ordi, avec le doigt sur écran tactile."""
+    t = T[l]
+    shots = "".join(
+        f'\n      <figure><div class="{"bg" if v else "still"}"><img src="/media/action/{n}.jpg" alt="{alt[l]}" loading="lazy" width="720" height="1280">'
+        + (f'<video muted playsinline loop preload="none" data-src="/media/action/{n}.mp4" data-m="/media/action/{n}.mp4" aria-hidden="true" tabindex="-1"></video>' if v else "")
+        + f'</div><figcaption>{cap[l]}</figcaption></figure>' for n, v, cap, alt in ACTION)
+    return f"""<section class="act" data-track>
+  <div class="act-pin">
+    <div class="act-move">
+      <div class="act-head"><h2>{t['act_h']}</h2><p>{t['act_p']}</p></div>
+      <div class="act-row" role="group" aria-label="{t['act_h']}">{shots}
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def about(l):
+    t = T[l]
+    first, last = t["about_name"].split(" ")
+    back = "".join(
+        f'\n    <div class="bg"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/action/{n}.jpg"><img src="/media/action/{n}-l.jpg" alt=""></picture>'
+        f'<video muted playsinline loop preload="none" data-src="/media/action/{n}-l.mp4" data-m="/media/action/{n}.mp4" aria-hidden="true" tabindex="-1"></video></div>'
+        for n in ("entrevue", "piste", "arrivee"))
+    words = " ".join(f"<span>{w}</span>" for w in t["about_big"])
+    body = f"""<section class="intro" data-track data-step="0">
+  <div class="pin">
+    <div class="still on"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/action/mer.jpg"><img src="/media/action/mer-l.jpg" alt="{t['about_alt']}" fetchpriority="high"></picture></div>{back}
+    <div class="intro-name"><h1><span>{first}</span> <span>{last}</span></h1><p>{t['about_role']}</p></div>
+    <div class="intro-words"><h2>{words}</h2><p>{t['about_line']}</p></div>
+  </div>
+</section>
+
+{action(l)}
+
+{finale(l, "borealys")}"""
+    page(l, url(l, "@about")[1:] + "index.html", f"{t['about']} | SAND Productions", t["about_desc"], body, slug="@about", image="sandrine", cls="about-page")
+
+
+def reel(l, f):
+    """Ce qui joue dans le cinéma quand on clique sur « Voir le film »."""
+    t = T[l]
+    out = []
+    full, short = f.get("labels", ("watch", "recap"))
     if f.get("youtube"):
-        media += f'<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/{f["youtube"]}?rel=0" title="{t["watch"]}: {f["name"]}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>\n'
+        out.append(dict(yt=f["youtube"], label=t[full]))
     if f.get("video"):
-        media += f'<video class="player {f["shape"]}" controls playsinline preload="none" poster="/media/img/{s}.jpg" src="/media/films/{f["video"]}.mp4"></video>\n'
-    if f.get("videos"):
-        media += '<div class="trio">' + "".join(
-            f'<figure><video controls playsinline preload="none" poster="/media/img/{v}.jpg" src="/media/films/{v}.mp4" aria-label="{fr if l == "fr" else en}"></video><figcaption>{fr if l == "fr" else en}</figcaption></figure>' for v, fr, en in f["videos"]) + "</div>\n"
-    if f.get("loops"):
-        media += '<div class="loops">' + "".join(
-            f'<video class="loop" muted playsinline loop preload="none" poster="/media/img/{v}.jpg" src="/media/films/{v}.mp4" aria-hidden="true"></video>' for v in f["loops"]) + "</div>\n"
-    if f.get("stills"):
-        media += f'<video class="player wide loop" muted playsinline loop preload="none" poster="/media/img/{f["stills"][0]}.jpg" src="/media/clips/{s}.mp4" aria-hidden="true"></video>\n'
-        media += "".join(f'<img class="still" src="/media/img/{x}.jpg" alt="{f["name"]}" loading="lazy">' for x in f["stills"][1:])
-    body = f"""<article class="film-page">
-  <div class="film-head">
-    <h1>{f['name']}</h1>
-    <p class="lead">{f['line'][l]}</p>
-  </div>
-  <div class="media {f['shape']}">
-{media}  </div>
-  <div class="film-body">
+        out.append(dict(src=f["video"], label=t[short] if f.get("youtube") else f["name"]))
+    out += [dict(src=v, label=fr if l == "fr" else en) for v, fr, en in f.get("videos", [])]
+    out += [dict(src=v, label=f"{t['clip']} {n}") for n, v in enumerate(f.get("loops", []), 1)]
+    return out
+
+
+def work(l):
+    t = T[l]
+    rows = []
+    for f in FILMS:
+        s, films = f["slug"], reel(l, f)
+        label = t[f.get("button") or ("play_clips" if f.get("videos") or f.get("loops") else "play_film")]
+        first = films[0]  # sans JavaScript, le bouton mène directement à la vidéo
+        href = f"https://www.youtube.com/watch?v={first['yt']}" if "yt" in first else f"/media/films/{first['src']}.mp4"
+        acts = f'<a class="btn" href="{href}" data-films="{escape(json.dumps(films, ensure_ascii=False))}" data-title="{f["name"]}">{label}</a>'
+        rows.append(f"""<section class="work" id="{s}" data-track>
+  {scene(s)}
+  <div class="work-text">
     <p class="kind">{f['kind'][l]}</p>
-    <div>{''.join(f'<p>{p}</p>' for p in f['body'][l])}
-    <p><a class="btn" href="{t['home']}#contact">{t['cta']}</a></p></div>
+    <h2>{f['name']}</h2>
+    <p class="line">{f['line'][l]}</p>
+    <p class="acts">{acts}</p>
   </div>
-</article>
-<nav class="next">
-  <a class="next-film" href="{url(l, nxt['slug'])}"><img src="/media/img/{nxt['slug']}.jpg" alt="" loading="lazy"><span>{t['next']}<strong>{nxt['name']}</strong></span></a>
-  <a class="all" href="{t['home']}#films">{t['back']}</a>
-</nav>"""
-    page(l, ("" if l == "fr" else "en/") + f"films/{s}/index.html", f"{f['name']} | SAND Productions", f["line"][l], body, slug=s, image=s, cls="inner")
+</section>""")
+    index = "".join(f'<li><a href="#{f["slug"]}">{f["name"]}</a></li>' for f in FILMS)
+    body = f"""<nav class="index" aria-label="{t['work']}"><h1>{t['work']}</h1><ol>{index}</ol></nav>
+{chr(10).join(rows)}
+<section class="end">
+  <div class="strips" aria-hidden="true">{"".join(strip(f["slug"]) for f in FILMS)}</div>
+  <div class="end-text">
+    <h2><span>{t['story'][0]}</span> <span>{t['story'][1]}</span></h2>
+    <a class="btn" href="{t['home']}#contact" data-ask>{t['cta']}</a>
+  </div>
+</section>
+<dialog class="cinema" id="cinema"><button type="button" class="x" aria-label="{t['close']}"></button><div class="screen"></div><div class="tabs"></div></dialog>"""
+    page(l, url(l, "@work")[1:] + "index.html", f"{t['work']} | SAND Productions", t["desc"], body, slug="@work", cls="works")
+
+
+def moved(l, f):
+    """Les anciennes pages de projet renvoient à la réalisation correspondante."""
+    to = f"{url(l, '@work')}#{f['slug']}"
+    out = ROOT / ("" if l == "fr" else "en") / "films" / f["slug"] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f"""<!doctype html>
+<html lang="{l}">
+<head>
+<meta charset="utf-8">
+<title>{f['name']} | SAND Productions</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{DOMAIN}{url(l, '@work')}">
+<meta http-equiv="refresh" content="0; url={to}">
+</head>
+<body><p><a href="{to}">{f['name']}</a></p></body>
+</html>
+""", encoding="utf-8")
 
 
 for lang in T:
     home(lang)
-    for n, fl in enumerate(FILMS):
-        film(lang, n, fl)
+    work(lang)
+    about(lang)
+    for fl in FILMS:
+        moved(lang, fl)
 
 t = T["fr"]
 page("fr", "404.html", "SAND Productions", t["notfound"],
      f'<section class="lost"><h1>{t["notfound"]}</h1><p lang="en">{T["en"]["notfound"]}</p><p><a class="btn" href="/">{t["gohome"]}</a></p></section>', cls="inner")
-urls = [url(l) for l in T] + [url(l, f["slug"]) for l in T for f in FILMS]
+urls = [url(l, x) for l in T for x in (None, "@work", "@about")]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
