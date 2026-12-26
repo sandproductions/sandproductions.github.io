@@ -16,7 +16,8 @@ INSTAGRAM = "https://www.instagram.com/sandrine__lessard/"
 FORM_ENDPOINT = ""
 YEAR = 2026
 
-# Moment (en secondes) où chaque projet commence dans media/hero.mp4
+# Moment (en secondes) où chaque projet commence dans media/hero-harricana.mp4.
+# Si le montage change, donner un NOUVEAU nom à la vidéo : une page gardée en mémoire garderait sinon les anciens titres.
 CHAPTERS = [("harricana", 0), ("workleap", 3.92), ("borealys", 7.83), ("noemie-bouchard", 14.79), ("arcteryx", 19.88), ("emma-deguara", 24.75), ("tremblant", 30.12)]
 HERO_END = 34.04
 
@@ -309,9 +310,9 @@ def home(l):
         f'  <article class="svc">\n    {scene(s)}\n    <div class="svc-text"><h3>{a}</h3><p>{b}</p></div>\n  </article>\n  <div class="hold"></div>'
         for s, (a, b) in zip(("workleap", "emma-deguara", "borealys-nuit"), t["do"]))
     body = f"""<section class="hero">
-  <video id="hero" muted playsinline loop autoplay preload="auto" poster="/media/img/hero.jpg?v=2" data-end="{HERO_END}" aria-hidden="true" tabindex="-1">
-    <source src="/media/hero-mobile.mp4?v=2" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
-    <source src="/media/hero.mp4?v=2" type="video/mp4">
+  <video id="hero" muted playsinline loop autoplay preload="auto" poster="/media/img/hero-harricana.jpg" data-end="{HERO_END}" aria-hidden="true" tabindex="-1">
+    <source src="/media/hero-harricana-mobile.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
+    <source src="/media/hero-harricana.mp4" type="video/mp4">
   </video>
   <div class="hero-text">
     <h1>{t['h1']}</h1>
