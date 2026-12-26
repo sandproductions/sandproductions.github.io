@@ -51,16 +51,7 @@ const setStep = p => {
   intro.dataset.step = s;
   introShots.forEach((x, k) => x.classList.toggle('on', k < s));
 };
-const doBox = document.querySelector('.do');
-const doItems = doBox ? [...doBox.querySelectorAll('li')] : [];
-const doShots = doBox ? [...doBox.querySelectorAll('.bg')] : [];
-let shot = -1;
-const setShot = i => {
-  if (i === shot) return;
-  shot = i;
-  doItems.forEach((x, k) => x.classList.toggle('on', k === i));
-  doShots.forEach((x, k) => x.classList.toggle('on', k === i));
-};
+const svcs = [...document.querySelectorAll('.story .pin, .svc, .do + .contact')];
 let running = false;
 const frame = () => {
   const H = innerHeight;
@@ -77,8 +68,10 @@ const frame = () => {
     }
     for (const key in goal) t.el.style.setProperty('--' + key, t.now[key].toFixed(4));
     if (t.el === intro) setStep(goal.p);
-    if (t.el === doBox) setShot(Math.min(2, Math.floor(goal.p * 3)));
   });
+  /* Services : chaque panneau recule à mesure que le suivant le recouvre */
+  if (!calm) svcs.slice(1).map(x => clamp(1 - x.getBoundingClientRect().top / H))
+    .forEach((c, i) => svcs[i].style.setProperty('--c', c.toFixed(4)));
   running = busy;
   if (busy) requestAnimationFrame(frame);
 };
@@ -88,11 +81,6 @@ if (tracks.length) {
   addEventListener('resize', wake);
   wake();
 }
-doItems.forEach((x, i) => x.querySelector('button').addEventListener('click', () => {
-  const span = doBox.offsetHeight - innerHeight;
-  scrollTo({ top: doBox.offsetTop + span * (i + .5) / 3 });
-}));
-
 /* À propos : la bande avance avec le défilement (souris), ou se balaie du doigt */
 const act = document.querySelector('.act');
 if (act) {
@@ -120,13 +108,29 @@ if (act) {
 const top_ = document.querySelector('.top');
 const index_ = document.querySelector('.index');
 let last = scrollY;
+const shrink = () => top_.classList.toggle('small', scrollY > innerHeight * .25);
+shrink();
 addEventListener('scroll', () => {
   const y = scrollY;
+  shrink();
   if (Math.abs(y - last) < 6) return;
-  top_.classList.toggle('away', y > last && y > 160);
+  top_.classList.toggle('away', y > last && y > 160 && !top_.classList.contains('open'));
   if (!index_) top_.classList.toggle('solid', y > innerHeight * .8);
   last = y;
 }, { passive: true });
+
+/* Menu déroulant */
+const burger = document.querySelector('.burger');
+const menu = open => {
+  top_.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+};
+burger.addEventListener('click', () => menu(!top_.classList.contains('open')));
+top_.addEventListener('click', e => { if (e.target === top_ || e.target.closest('nav a')) menu(false); });
+top_.addEventListener('focusout', e => { if (e.relatedTarget && !top_.contains(e.relatedTarget)) menu(false); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && top_.classList.contains('open')) { menu(false); burger.focus(); }
+});
 
 /* Apparitions */
 const rise = new IntersectionObserver(list => list.forEach(e => {

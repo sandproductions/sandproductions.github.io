@@ -15,14 +15,15 @@
 <meta name="theme-color" content="#283323">
 <link rel="icon" href="/assets/icon-beige.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=f8ad310b">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
   <a class="mark" href="/"><img src="/assets/logo-beige.svg" alt="SAND Productions" width="200" height="59"></a>
-  <nav>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+  <nav id="menu">
     <a href="/realisations/">Réalisations</a>
     <a href="/a-propos/">À propos</a>
     <a href="/#contact" data-ask>Contact</a>
@@ -56,34 +57,34 @@
 <section class="clients" aria-label="Clients">
   <div class="belt">
   <ul>
-    <li><img src="/media/logos/northface.png" alt="The North Face" style="width:127px"></li>
-    <li><img src="/media/logos/arcteryx.png" alt="Arc’teryx" style="width:127px"></li>
-    <li><img src="/media/logos/workleap.png" alt="Workleap" style="width:168px"></li>
-    <li><img src="/media/logos/borealys.png" alt="Boréalys Mont-Tremblant by UTMB" style="width:127px"></li>
-    <li><img src="/media/logos/harricana.png" alt="Événements Harricana" style="width:183px"></li>
-    <li><img src="/media/logos/tremblant.png" alt="Tremblant" style="width:161px"></li>
-    <li><img src="/media/logos/matelibre.png" alt="Mate Libre" style="width:112px"></li>
-    <li><img src="/media/logos/idolem.png" alt="Idolem" style="width:127px"></li>
+    <li><img src="/media/logos/northface.png" alt="The North Face" style="--w:127px"></li>
+    <li><img src="/media/logos/arcteryx.png" alt="Arc’teryx" style="--w:127px"></li>
+    <li><img src="/media/logos/workleap.png" alt="Workleap" style="--w:168px"></li>
+    <li><img src="/media/logos/borealys.png" alt="Boréalys Mont-Tremblant by UTMB" style="--w:127px"></li>
+    <li><img src="/media/logos/harricana.png" alt="Événements Harricana" style="--w:183px"></li>
+    <li><img src="/media/logos/tremblant.png" alt="Tremblant" style="--w:161px"></li>
+    <li><img src="/media/logos/matelibre.png" alt="Mate Libre" style="--w:112px"></li>
+    <li><img src="/media/logos/idolem.png" alt="Idolem" style="--w:127px"></li>
   </ul>
   <ul aria-hidden="true">
-    <li><img src="/media/logos/northface.png" alt="" style="width:127px"></li>
-    <li><img src="/media/logos/arcteryx.png" alt="" style="width:127px"></li>
-    <li><img src="/media/logos/workleap.png" alt="" style="width:168px"></li>
-    <li><img src="/media/logos/borealys.png" alt="" style="width:127px"></li>
-    <li><img src="/media/logos/harricana.png" alt="" style="width:183px"></li>
-    <li><img src="/media/logos/tremblant.png" alt="" style="width:161px"></li>
-    <li><img src="/media/logos/matelibre.png" alt="" style="width:112px"></li>
-    <li><img src="/media/logos/idolem.png" alt="" style="width:127px"></li>
+    <li><img src="/media/logos/northface.png" alt="" style="--w:127px"></li>
+    <li><img src="/media/logos/arcteryx.png" alt="" style="--w:127px"></li>
+    <li><img src="/media/logos/workleap.png" alt="" style="--w:168px"></li>
+    <li><img src="/media/logos/borealys.png" alt="" style="--w:127px"></li>
+    <li><img src="/media/logos/harricana.png" alt="" style="--w:183px"></li>
+    <li><img src="/media/logos/tremblant.png" alt="" style="--w:161px"></li>
+    <li><img src="/media/logos/matelibre.png" alt="" style="--w:112px"></li>
+    <li><img src="/media/logos/idolem.png" alt="" style="--w:127px"></li>
   </ul>
   <ul aria-hidden="true">
-    <li><img src="/media/logos/northface.png" alt="" style="width:127px"></li>
-    <li><img src="/media/logos/arcteryx.png" alt="" style="width:127px"></li>
-    <li><img src="/media/logos/workleap.png" alt="" style="width:168px"></li>
-    <li><img src="/media/logos/borealys.png" alt="" style="width:127px"></li>
-    <li><img src="/media/logos/harricana.png" alt="" style="width:183px"></li>
-    <li><img src="/media/logos/tremblant.png" alt="" style="width:161px"></li>
-    <li><img src="/media/logos/matelibre.png" alt="" style="width:112px"></li>
-    <li><img src="/media/logos/idolem.png" alt="" style="width:127px"></li>
+    <li><img src="/media/logos/northface.png" alt="" style="--w:127px"></li>
+    <li><img src="/media/logos/arcteryx.png" alt="" style="--w:127px"></li>
+    <li><img src="/media/logos/workleap.png" alt="" style="--w:168px"></li>
+    <li><img src="/media/logos/borealys.png" alt="" style="--w:127px"></li>
+    <li><img src="/media/logos/harricana.png" alt="" style="--w:183px"></li>
+    <li><img src="/media/logos/tremblant.png" alt="" style="--w:161px"></li>
+    <li><img src="/media/logos/matelibre.png" alt="" style="--w:112px"></li>
+    <li><img src="/media/logos/idolem.png" alt="" style="--w:127px"></li>
   </ul>
   </div>
 </section>
@@ -95,25 +96,30 @@
   </div>
 </section>
 
-<section class="do" data-track aria-label="Services">
-  <div class="pin">
-    <div class="bg on"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/workleap-m.jpg"><img src="/media/scenes/workleap.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/workleap.mp4" data-m="/media/scenes/workleap-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
+<section class="do">
+  <div class="svc-name"><h2>Services</h2></div>
+  <article class="svc">
+    <div class="bg "><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/workleap-m.jpg"><img src="/media/scenes/workleap.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/workleap.mp4" data-m="/media/scenes/workleap-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="svc-text"><h3>Documentaires</h3><p>Une personne, une équipe, un défi. Des gens dans leur élément, filmés là où ils brillent.</p></div>
+  </article>
+  <div class="hold"></div>
+  <article class="svc">
     <div class="bg "><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/emma-deguara-m.jpg"><img src="/media/scenes/emma-deguara.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/emma-deguara.mp4" data-m="/media/scenes/emma-deguara-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
-    <div class="bg "><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/borealys-m.jpg"><img src="/media/scenes/borealys.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/borealys.mp4" data-m="/media/scenes/borealys-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
-    <ol>
-      <li><button type="button"><h3>Documentaires</h3></button><p>Une personne, une équipe, un défi. Des gens dans leur élément, filmés là où ils brillent.</p></li>
-      <li><button type="button"><h3>Épisodes</h3></button><p>Certaines histoires méritent plus qu’un seul film. Un tournage en plusieurs épisodes, pour s’y immerger complètement.</p></li>
-      <li><button type="button"><h3>Couverture d’événements</h3></button><p>Des capsules tournées, montées et livrées pendant que l’événement se déroule encore.</p></li>
-    </ol>
-  </div>
+    <div class="svc-text"><h3>Épisodes</h3><p>Certaines histoires méritent plus qu’un seul film. Un tournage en plusieurs épisodes, pour s’y immerger complètement.</p></div>
+  </article>
+  <div class="hold"></div>
+  <article class="svc">
+    <div class="bg "><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/borealys-nuit-m.jpg"><img src="/media/scenes/borealys-nuit.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/borealys-nuit.mp4" data-m="/media/scenes/borealys-nuit-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="svc-text"><h3>Couverture d’événements</h3><p>Des capsules tournées, montées et livrées pendant que l’événement se déroule encore.</p></div>
+  </article>
+  <div class="hold"></div>
 </section>
 
 <section class="contact" id="contact" data-track>
-  <div class="bg "><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/tremblant-m.jpg"><img src="/media/scenes/tremblant.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/tremblant.mp4" data-m="/media/scenes/tremblant-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="bg "><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/hawaii-m.jpg"><img src="/media/scenes/hawaii.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/hawaii.mp4" data-m="/media/scenes/hawaii-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
   <div class="contact-text">
     <h2 class="rise">Prêt à documenter votre prochaine aventure ?</h2>
-    <p class="rise">Tout commence par une conversation.</p>
-    <a class="btn rise" href="mailto:hello@sandproductions.com" data-ask>Démarrer un projet</a>
+    <a class="btn rise" href="mailto:hello@sandproductions.com" data-ask>Parlons-en</a>
   </div>
 </section>
 </main>
@@ -143,6 +149,6 @@
     <p class="or">Par courriel : <a href="mailto:hello@sandproductions.com">hello@sandproductions.com</a></p>
   </form>
 </dialog>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=f1178f8e" defer></script>
 </body>
 </html>

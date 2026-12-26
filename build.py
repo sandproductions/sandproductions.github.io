@@ -4,7 +4,7 @@
 Modifier les textes ici, puis lancer :  python3 build.py
 """
 import json
-import re
+import hashlib, re
 from html import escape
 from pathlib import Path
 
@@ -27,7 +27,7 @@ T = {
         title="SAND Productions | Films et documentaires à Montréal",
         desc="Sandrine Lessard réalise des films et des documentaires sur des athlètes, des équipes et des entreprises. SAND Productions, Montréal.",
         h1="Des films tournés au cœur de l’action.",
-        foot="Bas de page", cta="Démarrer un projet", pause="Mettre la vidéo en pause", play="Lire la vidéo",
+        foot="Bas de page", cta="Parlons-en", menu="Menu", pause="Mettre la vidéo en pause", play="Lire la vidéo",
         chapters="Projets dans la vidéo",
         work="Réalisations", see="Voir les réalisations", clients="Clients",
         story=("Vous avez une histoire à raconter.", "Allons la filmer."),
@@ -42,8 +42,7 @@ T = {
         act_h="En action.", act_p="Dans les bois, au bord de la piste ou en mer, toujours au plus près de l’histoire.",
         about_alt="Sandrine Lessard, appareil photo en main, à bord d’un bateau devant des montagnes",
         contact_h="Prêt à documenter votre prochaine aventure ?",
-        contact_p="Tout commence par une conversation.",
-        start="Démarrer un projet", or_mail="Par courriel :", close="Fermer", nxt="Continuer", prev="Retour",
+        start="Parlons-en", or_mail="Par courriel :", close="Fermer", nxt="Continuer", prev="Retour",
         q=["Quel type de film imaginez-vous ?", "Qui filmer, où, et vers quelle date ?", "Quel est votre nom ?", "À quelle adresse vous répondre ?"],
         kinds=["Documentaire", "Épisodes", "Couverture d’événement", "À définir ensemble"],
         send="Envoyer", mail_note="Votre application de courriel s’ouvrira avec le message déjà rédigé.",
@@ -56,7 +55,7 @@ T = {
         title="SAND Productions | Films and documentaries in Montreal",
         desc="Sandrine Lessard directs films and documentaries about athletes, teams and companies. SAND Productions, Montreal.",
         h1="Films shot in the middle of the action.",
-        foot="Footer", cta="Start a project", pause="Pause video", play="Play video",
+        foot="Footer", cta="Let’s talk", menu="Menu", pause="Pause video", play="Play video",
         chapters="Projects in the video",
         work="Work", see="See the work", clients="Clients",
         story=("You have a story to tell.", "Let’s go film it."),
@@ -71,8 +70,7 @@ T = {
         act_h="In action.", act_p="In the woods, by the track or out at sea, always close to the story.",
         about_alt="Sandrine Lessard holding a camera aboard a boat, mountains behind",
         contact_h="Ready to document your next adventure?",
-        contact_p="It all starts with a conversation.",
-        start="Start a project", or_mail="By email:", close="Close", nxt="Continue", prev="Back",
+        start="Let’s talk", or_mail="By email:", close="Close", nxt="Continue", prev="Back",
         q=["What kind of film do you have in mind?", "Who to film, where, and around what date?", "What is your name?", "Which email should we reply to?"],
         kinds=["Documentary", "Episodes", "Event coverage", "To be defined together"],
         send="Send", mail_note="Your email app will open with your message already written.",
@@ -192,10 +190,14 @@ def finale(l, s):
   {scene(s)}
   <div class="contact-text">
     <h2 class="rise">{t['contact_h']}</h2>
-    <p class="rise">{t['contact_p']}</p>
     <a class="btn rise" href="mailto:{EMAIL}" data-ask>{t['start']}</a>
   </div>
 </section>"""
+
+
+def ver(f):
+    """Change l'adresse du fichier à chaque modification, pour que personne ne garde une vieille version."""
+    return hashlib.md5((ROOT / "assets" / f).read_bytes()).hexdigest()[:8]
 
 
 def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls=""):
@@ -220,14 +222,15 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
 <meta name="theme-color" content="#283323">
 <link rel="icon" href="/assets/icon-beige.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={ver("style.css")}">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top">
   <a class="mark" href="{home}"><img src="/assets/logo-beige.svg" alt="SAND Productions" width="200" height="59"></a>
-  <nav>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="{t['menu']}"><i></i></button>
+  <nav id="menu">
     <a href="{url(l, '@work')}"{cur('@work')}>{t['work']}</a>
     <a href="{url(l, '@about')}"{cur('@about')}>{t['about']}</a>
     <a href="{home}#contact" data-ask>{t['contact']}</a>
@@ -251,7 +254,7 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
   <p><span>© {YEAR}</span> <span>SAND Productions,</span> <span>Montréal</span></p>
 </footer>
 {sheet(l)}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={ver("site.js")}" defer></script>
 </body>
 </html>
 """
@@ -278,9 +281,11 @@ def home(l):
     chapters = "\n".join(
         f'      <li><button type="button" data-start="{start}">{BY[s]["name"]}</button></li>'
         for s, start in CHAPTERS)
-    logos = "\n".join(f'    <li><img src="/media/logos/{f}.png" alt="{n}" style="width:{w}px"></li>' for f, n, w in LOGOS)
+    logos = "\n".join(f'    <li><img src="/media/logos/{f}.png" alt="{n}" style="--w:{w}px"></li>' for f, n, w in LOGOS)
     ghost = re.sub(r'alt="[^"]*"', 'alt=""', logos)
-    does = "\n".join(f'      <li><button type="button"><h3>{a}</h3></button><p>{b}</p></li>' for a, b in t["do"])
+    does = "\n".join(
+        f'  <article class="svc">\n    {scene(s)}\n    <div class="svc-text"><h3>{a}</h3><p>{b}</p></div>\n  </article>\n  <div class="hold"></div>'
+        for s, (a, b) in zip(("workleap", "emma-deguara", "borealys-nuit"), t["do"]))
     body = f"""<section class="hero">
   <video id="hero" muted playsinline loop autoplay preload="auto" poster="/media/img/hero.jpg" data-end="{HERO_END}" aria-hidden="true" tabindex="-1">
     <source src="/media/hero-mobile.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
@@ -319,18 +324,12 @@ def home(l):
   </div>
 </section>
 
-<section class="do" data-track aria-label="{t['do_label']}">
-  <div class="pin">
-    {scene("workleap", "on")}
-    {scene("emma-deguara")}
-    {scene("borealys")}
-    <ol>
+<section class="do">
+  <div class="svc-name"><h2>{t['do_label']}</h2></div>
 {does}
-    </ol>
-  </div>
 </section>
 
-{finale(l, "tremblant")}"""
+{finale(l, "hawaii")}"""
     page(l, "index.html" if l == "fr" else "en/index.html", t["title"], t["desc"], body, cls="home")
 
 

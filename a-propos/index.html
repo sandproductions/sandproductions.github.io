@@ -15,14 +15,15 @@
 <meta name="theme-color" content="#283323">
 <link rel="icon" href="/assets/icon-beige.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=f8ad310b">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="about-page">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
   <a class="mark" href="/"><img src="/assets/logo-beige.svg" alt="SAND Productions" width="200" height="59"></a>
-  <nav>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+  <nav id="menu">
     <a href="/realisations/">Réalisations</a>
     <a href="/a-propos/" aria-current="page">À propos</a>
     <a href="/#contact" data-ask>Contact</a>
@@ -62,8 +63,7 @@
   <div class="bg "><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/scenes/borealys-m.jpg"><img src="/media/scenes/borealys.jpg" alt="" loading="lazy"></picture><video muted playsinline loop preload="none" data-src="/media/scenes/borealys.mp4" data-m="/media/scenes/borealys-m.mp4" aria-hidden="true" tabindex="-1"></video></div>
   <div class="contact-text">
     <h2 class="rise">Prêt à documenter votre prochaine aventure ?</h2>
-    <p class="rise">Tout commence par une conversation.</p>
-    <a class="btn rise" href="mailto:hello@sandproductions.com" data-ask>Démarrer un projet</a>
+    <a class="btn rise" href="mailto:hello@sandproductions.com" data-ask>Parlons-en</a>
   </div>
 </section>
 </main>
@@ -93,6 +93,6 @@
     <p class="or">Par courriel : <a href="mailto:hello@sandproductions.com">hello@sandproductions.com</a></p>
   </form>
 </dialog>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=f1178f8e" defer></script>
 </body>
 </html>
