@@ -43,14 +43,6 @@ if (hero) {
 /* Défilement : chaque section connaît sa progression, adoucie d'une image à l'autre */
 const clamp = x => Math.min(1, Math.max(0, x));
 const tracks = [...document.querySelectorAll('[data-track]')].map(el => ({ el, now: null }));
-const intro = document.querySelector('.intro');
-const introShots = intro ? [...intro.querySelectorAll('.bg')] : [];
-const setStep = p => {
-  const s = p < .14 ? 0 : p < .37 ? 1 : p < .6 ? 2 : p < .8 ? 3 : 4;
-  if (intro.dataset.step === String(s)) return;
-  intro.dataset.step = s;
-  introShots.forEach((x, k) => x.classList.toggle('on', k < s));
-};
 const svcs = [...document.querySelectorAll('.story .pin, .svc, .do + .contact')];
 let running = false;
 const frame = () => {
@@ -60,6 +52,7 @@ const frame = () => {
   tracks.forEach((t, k) => {
     const r = all[k];
     const goal = { p: clamp(-r.top / Math.max(1, r.height - H)), e: clamp((H - r.top) / H), v: clamp((H - r.top) / (H + r.height)) };
+    if (t.el.onprogress_) t.el.onprogress_(goal.p);
     if (!t.now || calm) t.now = goal;
     else for (const key in goal) {
       const d = goal[key] - t.now[key];
@@ -67,7 +60,6 @@ const frame = () => {
       else { t.now[key] += d * .14; busy = true; }
     }
     for (const key in goal) t.el.style.setProperty('--' + key, t.now[key].toFixed(4));
-    if (t.el === intro) setStep(goal.p);
   });
   /* Services : chaque panneau recule à mesure que le suivant le recouvre */
   if (!calm) svcs.slice(1).map(x => clamp(1 - x.getBoundingClientRect().top / H))
@@ -102,6 +94,38 @@ if (act) {
     act.querySelectorAll('img').forEach(x => { x.loading = 'eager'; });
     o.disconnect();
   }, { rootMargin: '120% 0px' }).observe(act);
+}
+
+/* Services : un volet ouvert à la fois, choisi par le défilement, la souris, le doigt ou le clavier */
+const offer = document.querySelector('.offer');
+if (offer && !calm && innerHeight > 520) {
+  const panes = [...offer.querySelectorAll('.pane')];
+  let on = 0, step = 0;
+  const open = i => {
+    if (i === on) return;
+    on = i;
+    panes.forEach((x, k) => {
+      x.classList.toggle('on', k === i);
+      x.querySelector('button').setAttribute('aria-expanded', k === i);
+      const box = x.querySelector('.bg'), v = box.querySelector('video');
+      if (k !== i) v.pause();
+      else if (box.seen && v.src) v.play().catch(() => {});
+    });
+  };
+  offer.classList.add('live');
+  offer.onprogress_ = p => {
+    const i = Math.min(2, Math.floor(p * 3));
+    if (i !== step) { step = i; open(i); }
+  };
+  panes.forEach((x, k) => {
+    x.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) open(k); });
+    x.querySelector('button').addEventListener('click', () => open(k));
+    x.querySelector('button').addEventListener('focus', e => { if (e.target.matches(':focus-visible')) open(k); });
+  });
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { offer.classList.add('in'); o.disconnect(); }
+  }, { rootMargin: '0px 0px -35% 0px' }).observe(offer);
+  wake();
 }
 
 /* En-tête : il s'efface en descendant et revient en remontant */
@@ -141,10 +165,11 @@ document.querySelectorAll('.rise').forEach(x => rise.observe(x));
 /* Fonds vidéo : chargés à l'approche, en pause hors de l'écran */
 if (!calm) {
   const small = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+  const plays = box => !box.closest('.live .pane:not(.on)');
   const fetch_ = (box, v) => {
     if (v.src) return;
     v.addEventListener('playing', () => box.classList.add('live'), { once: true });
-    v.addEventListener('canplay', () => { if (box.seen) v.play().catch(() => {}); });
+    v.addEventListener('canplay', () => { if (box.seen && plays(box)) v.play().catch(() => {}); });
     v.src = small ? v.dataset.m : v.dataset.src;
   };
   const load = new IntersectionObserver(list => list.forEach(e => {
@@ -155,10 +180,10 @@ if (!calm) {
     e.target.seen = e.isIntersecting;
     if (!e.isIntersecting) { v.pause(); return; }
     fetch_(e.target, v);
-    v.play().catch(() => {});
+    if (plays(e.target)) v.play().catch(() => {});
   }), { threshold: .01 });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) document.querySelectorAll('.bg').forEach(x => { if (x.seen) x.querySelector('video').play().catch(() => {}); });
+    if (!document.hidden) document.querySelectorAll('.bg').forEach(x => { if (x.seen && plays(x)) x.querySelector('video').play().catch(() => {}); });
   });
   document.querySelectorAll('.bg').forEach(x => { load.observe(x); show.observe(x); });
 }
@@ -233,45 +258,81 @@ if (!calm) {
   document.querySelectorAll('video.loop').forEach(v => seen.observe(v));
 }
 
-/* Formulaire : une question à la fois ; service en ligne si configuré, sinon courriel déjà rempli */
+/* Contact : la ligne et le portrait se remplissent, le nom apparaît et la lumière compte les champs qui restent */
 const form = document.getElementById('form');
 if (form) {
-  const sheet = document.getElementById('sheet');
-  const steps = [...form.querySelectorAll('.step')];
-  const back = form.querySelector('.back');
-  const go_ = form.querySelector('[type=submit]');
-  const done = form.querySelector('.done');
-  let at = 0;
-  const show = i => {
-    at = i;
-    done.textContent = '';
-    steps.forEach((s, k) => s.classList.toggle('on', k === i));
-    form.querySelector('.bar').style.setProperty('--s', (i + 1) / steps.length);
-    back.hidden = i === 0;
-    go_.textContent = i === steps.length - 1 ? go_.dataset.send : go_.dataset.next;
-    const f = steps[i].querySelector('input:checked') || steps[i].querySelector('input, textarea');
-    f.focus({ preventScroll: true });
+  const talk = form.closest('.talk'), sent = talk.querySelector('.sent'), to = talk.querySelector('.to');
+  const need = JSON.parse(form.dataset.need), says = JSON.parse(form.dataset.status);
+  const status = form.querySelector('.status span');
+  const fields = [...form.querySelectorAll('input, textarea')];
+  const good = f => f.validity.valid && f.value.trim() !== '';
+  const mark = (f, wrong) => {
+    document.getElementById('e-' + f.name).textContent = !wrong ? '' : f.value.trim() ? need.bad : need[f.name];
+    f.setAttribute('aria-invalid', wrong);
   };
-  document.querySelectorAll('[data-ask]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); sheet.showModal(); show(at); }));
-  form.querySelector('.x').addEventListener('click', () => sheet.close());
-  back.addEventListener('click', () => show(at - 1));
+  let subject = form.dataset.subject;
+  const topic = JSON.parse(form.dataset.topics)[new URLSearchParams(location.search).get('projet')];
+  if (topic) { form.message.nextElementSibling.textContent = topic[0]; subject = topic[1]; }
+
+  const update = () => {
+    const left = fields.filter(f => !good(f)).length;
+    fields.forEach(f => f.closest('.field').classList.toggle('ok', good(f)));
+    talk.style.setProperty('--fill', (fields.length - left) / fields.length);
+    talk.classList.toggle('ready', !left);
+    if (status.textContent !== says[left]) status.textContent = says[left];
+    const name = form.first.value.trim().split(/\s+/)[0];
+    const fits = name.length > 1 && name.length < 11;
+    if (fits) to.textContent = name + '.';
+    to.classList.toggle('on', fits);
+  };
+  const grow = () => {
+    if (CSS.supports('field-sizing', 'content')) return;
+    form.message.style.height = 'auto';
+    form.message.style.height = form.message.scrollHeight + 2 + 'px';
+  };
+  form.noValidate = true;
+  form.addEventListener('input', e => { update(); grow(); if (good(e.target)) mark(e.target, false); });
+  form.addEventListener('focusout', e => { if (fields.includes(e.target) && e.target.value.trim()) mark(e.target, !good(e.target)); });
+
+  const parts = form.querySelectorAll('.fields, .status, [type=submit]');
+  const show = yes => { parts.forEach(p => { p.hidden = yes; }); sent.hidden = !yes; };
+  const thank = (name, key) => {
+    const h = sent.querySelector('h2'), p = sent.querySelector('p');
+    h.textContent = `${h.dataset.thanks}, ${name}.`;
+    p.textContent = p.dataset[key];
+    sent.querySelector('div').hidden = key === 'ok';
+    show(true);
+    h.focus();
+  };
+  sent.querySelector('.edit').addEventListener('click', () => { show(false); form.message.focus(); });
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const bad = [...steps[at].querySelectorAll('input, textarea')].find(f => !f.checkValidity());
-    if (bad) { bad.reportValidity(); return; }
-    if (at < steps.length - 1) { show(at + 1); return; }
+    fields.forEach(f => mark(f, !good(f)));
+    const first = fields.find(f => !good(f));
+    if (first) { first.focus(); return; }
     const d = new FormData(form);
+    const name = `${d.get('first').trim()} ${d.get('last').trim()}`;
+    const text = `${d.get('message').trim()}\n\n${name}\n${d.get('email')}`;
     if (!form.dataset.endpoint) {
-      const body = `${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`;
-      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(`${form.dataset.subject} (${d.get('kind')})`)}&body=${encodeURIComponent(body)}`;
+      sent.querySelector('[data-copy]').dataset.copy = text;
+      thank(d.get('first').trim(), 'mail');
+      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(`${subject} (${name})`)}&body=${encodeURIComponent(text)}`;
       return;
     }
+    d.append('subject', `${subject} (${name})`);
     try {
       const r = await fetch(form.dataset.endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
       if (!r.ok) throw 0;
-      form.reset();
-      show(0);
-      done.textContent = form.dataset.sent;
-    } catch { done.textContent = form.dataset.fail; }
+      thank(d.get('first').trim(), 'ok');
+    } catch { status.textContent = form.dataset.fail; }
   });
+  talk.querySelectorAll('[data-copy]').forEach(b => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+      b.textContent = b.dataset.done;
+      setTimeout(() => { b.textContent = label; }, 1800);
+    });
+  });
+  update();
 }

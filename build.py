@@ -35,18 +35,21 @@ T = {
         do=[("Documentaires", "Une personne, une équipe, un défi. Des gens dans leur élément, filmés là où ils brillent."),
             ("Épisodes", "Certaines histoires méritent plus qu’un seul film. Un tournage en plusieurs épisodes, pour s’y immerger complètement."),
             ("Couverture d’événements", "Des capsules tournées, montées et livrées pendant que l’événement se déroule encore.")],
-        about_name="Sandrine Lessard", about_role="Réalisatrice &amp; Filmmaker<br>Montréal et partout au cœur de l’action",
-        about_big=["Connecter.", "S’aligner.", "Créer."],
-        about_line="Partons à l’aventure ensemble pour documenter votre prochain projet.",
+        us=("Créer des films qui font briller les gens dans leur élément.", "Basée à Montréal, Canada.<br>En tournage partout à travers le monde."),
+        do_ask=("Parlons de votre documentaire", "Parlons de votre série", "Parlons de votre événement"),
         about_desc="SAND Productions, fondée par Sandrine Lessard à Montréal, documente les projets de marques, d’athlètes et d’organisations sportives.",
-        act_h="En action.", act_p="Dans les bois, au bord de la piste ou en mer, toujours au plus près de l’histoire.",
-        about_alt="Sandrine Lessard, appareil photo en main, à bord d’un bateau devant des montagnes",
+        act_h="En action.", act_p="En montagne, en pleine nature ou en mer, toujours au cœur de l’action.",
+        about_alt="Sandrine Lessard, bras ouverts et tout sourire devant un fjord en Norvège",
         contact_h="Prêt à documenter votre prochaine aventure ?",
-        start="Parlons-en", or_mail="Par courriel :", close="Fermer", nxt="Continuer", prev="Retour",
-        q=["Quel type de film imaginez-vous ?", "Qui filmer, où, et vers quelle date ?", "Quel est votre nom ?", "À quelle adresse vous répondre ?"],
-        kinds=["Documentaire", "Épisodes", "Couverture d’événement", "À définir ensemble"],
-        send="Envoyer", mail_note="Votre application de courriel s’ouvrira avec le message déjà rédigé.",
-        sent="Merci, votre message est envoyé.", fail="Le message n’est pas parti. Écrivez à " + EMAIL + ".",
+        start="Parlons-en", close="Fermer",
+        ask=dict(first="Prénom", last="Nom", email="Courriel", message="Votre histoire en quelques mots"),
+        role="Fondatrice et réalisatrice", copy="Copier", copied="Copié",
+        need=dict(first="Il manque votre prénom.", last="Il manque votre nom.", email="Il manque votre courriel.", message="Il manque votre message.", bad="Cette adresse semble incomplète."),
+        status=["Prêt à partir", "Encore 1 champ", "Encore 2 champs", "Encore 3 champs", "En attente de votre histoire"],
+        topics=dict(documentaire=("Votre documentaire en quelques mots", "Projet de documentaire"), serie=("Votre série en quelques mots", "Projet de série"), evenement=("Votre événement en quelques mots", "Événement à couvrir")),
+        thanks="Merci", copy_msg="Copier le message", edit="Modifier", talk_alt="Sandrine Lessard, tout sourire devant un fjord en Norvège", rule=("Contact", "Formulaire"),
+        send="Envoyer le message", mail_note="Votre application de courriel s’ouvre avec votre message. Si rien ne se passe, écrivez à " + EMAIL + ".",
+        sent="Votre message est envoyé.", fail="Le message n’est pas parti. Écrivez à " + EMAIL + ".",
         next="Film suivant", back="Toutes les réalisations", watch="Voir le documentaire", play_film="Voir le film", play_clips="Voir les extraits", play_clip="Voir l’extrait", play_ep="Voir l’épisode", teaser="Teaser", recap="Récapitulatif", clip="Extrait",
         subject="Projet de film", notfound="Cette page n’existe pas.", gohome="Retour à l’accueil"),
     "en": dict(
@@ -54,27 +57,30 @@ T = {
         skip="Skip to content",
         title="SAND Productions | Films and documentaries in Montreal",
         desc="Sandrine Lessard directs films and documentaries about athletes, teams and companies. SAND Productions, Montreal.",
-        h1="Films shot in the middle of the action.",
+        h1="Films shot in the heart of the action.",
         foot="Footer", cta="Let’s talk", menu="Menu", pause="Pause video", play="Play video",
         chapters="Projects in the video",
-        work="Work", see="See the work", clients="Clients",
-        story=("You have a story to tell.", "Let’s go film it."),
+        work="Work", see="See our work", clients="Clients",
+        story=("Got a story to tell?", "Let’s go film it."),
         do_label="Services",
         do=[("Documentaries", "A person, a team, a challenge. People in their element, filmed where they shine."),
-            ("Episodes", "Some stories deserve more than a single film. Shot over several episodes, for full immersion."),
+            ("Episodes", "Some stories deserve more than a single film. A series shot over several episodes, for full immersion."),
             ("Event coverage", "Short films shot, edited and delivered while the event is still unfolding.")],
-        about_name="Sandrine Lessard", about_role="Director &amp; Filmmaker<br>Montreal and anywhere in the heart of the action",
-        about_big=["Connect.", "Align.", "Create."],
-        about_line="Let’s head out on an adventure together to document your next project.",
+        us=("Creating films that make people shine in their element.", "Based in Montreal, Canada.<br>Filming all over the world."),
+        do_ask=("Let’s talk about your documentary", "Let’s talk about your series", "Let’s talk about your event"),
         about_desc="SAND Productions, founded by Sandrine Lessard in Montreal, documents the projects of brands, athletes and sports organizations.",
-        act_h="In action.", act_p="In the woods, by the track or out at sea, always close to the story.",
-        about_alt="Sandrine Lessard holding a camera aboard a boat, mountains behind",
+        act_h="In action.", act_p="In the mountains, out in nature or at sea, always in the heart of the action.",
+        about_alt="Sandrine Lessard smiling, arms wide open in front of a fjord in Norway",
         contact_h="Ready to document your next adventure?",
-        start="Let’s talk", or_mail="By email:", close="Close", nxt="Continue", prev="Back",
-        q=["What kind of film do you have in mind?", "Who to film, where, and around what date?", "What is your name?", "Which email should we reply to?"],
-        kinds=["Documentary", "Episodes", "Event coverage", "To be defined together"],
-        send="Send", mail_note="Your email app will open with your message already written.",
-        sent="Thank you, your message was sent.", fail="The message did not go through. Please write to " + EMAIL + ".",
+        start="Let’s talk", close="Close",
+        ask=dict(first="First name", last="Last name", email="Email", message="Your story in a few words"),
+        role="Founder and director", copy="Copy", copied="Copied",
+        need=dict(first="Please add your first name.", last="Please add your last name.", email="Please add your email.", message="Please add your message.", bad="This address looks incomplete."),
+        status=["Ready to send", "1 field to go", "2 fields to go", "3 fields to go", "Waiting for your story"],
+        topics=dict(documentaire=("Your documentary in a few words", "Documentary project"), serie=("Your series in a few words", "Series project"), evenement=("Your event in a few words", "Event to cover")),
+        thanks="Thank you", copy_msg="Copy the message", edit="Edit", talk_alt="Sandrine Lessard smiling in front of a fjord in Norway", rule=("Contact", "Form"),
+        send="Send message", mail_note="Your email app is opening with your message. If nothing happens, write to " + EMAIL + ".",
+        sent="Your message was sent.", fail="The message did not go through. Please write to " + EMAIL + ".",
         next="Next film", back="All work", watch="Watch the documentary", play_film="Watch the film", play_clips="Watch the clips", play_clip="Watch the clip", play_ep="Watch the episode", teaser="Teaser", recap="Recap", clip="Clip",
         subject="Film project", notfound="This page doesn’t exist.", gohome="Back to home"),
 }
@@ -154,6 +160,8 @@ def url(l, slug=None):
         return base + ("realisations/" if l == "fr" else "work/")
     if slug == "@about":
         return base + ("a-propos/" if l == "fr" else "about/")
+    if slug == "@contact":
+        return base + "contact/"
     return base + (f"films/{slug}/" if slug else "")
 
 
@@ -164,24 +172,40 @@ def scene(s, cls=""):
             f'<video muted playsinline loop preload="none" data-src="/media/scenes/{s}.mp4" data-m="/media/scenes/{s}-m.mp4" aria-hidden="true" tabindex="-1"></video></div>')
 
 
-def sheet(l):
-    """Le formulaire, une question à la fois, offert sur toutes les pages."""
+def contact(l):
+    """La page contact : à qui on écrit, puis « Parlons-en » et le formulaire ; la ligne et le cercle du portrait se remplissent avec les champs."""
     t = T[l]
-    kinds = "".join(f'<label class="pick"><input type="radio" name="kind" value="{k}" required><span>{k}</span></label>' for k in t["kinds"])
-    q = t["q"]
-    return f"""<dialog class="sheet" id="sheet" aria-label="{t['contact_h']}">
-  <form id="form" action="{FORM_ENDPOINT or 'mailto:' + EMAIL}" method="post" data-endpoint="{FORM_ENDPOINT}" data-to="{EMAIL}" data-subject="{t['subject']}" data-sent="{t['sent']}" data-fail="{t['fail']}" novalidate>
-    <div class="bar"><i></i></div>
-    <button type="button" class="x" aria-label="{t['close']}"></button>
-    <fieldset class="step on"><legend>{q[0]}</legend><div class="picks">{kinds}</div></fieldset>
-    <fieldset class="step"><legend>{q[1]}</legend><textarea name="message" rows="3" aria-label="{q[1]}" required></textarea></fieldset>
-    <fieldset class="step"><legend>{q[2]}</legend><input name="name" autocomplete="name" aria-label="{q[2]}" required></fieldset>
-    <fieldset class="step"><legend>{q[3]}</legend><input name="email" type="email" autocomplete="email" aria-label="{q[3]}" required><p class="note">{'' if FORM_ENDPOINT else t['mail_note']}</p></fieldset>
-    <div class="acts"><button type="button" class="back">{t['prev']}</button><button type="submit" class="btn" data-next="{t['nxt']}" data-send="{t['send']}">{t['nxt']}</button></div>
-    <p class="done" role="status"></p>
-    <p class="or">{t['or_mail']} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    a = t["ask"]
+    js = lambda x: escape(json.dumps(x, ensure_ascii=False))
+    field = lambda n, tag, extra="", cls="": (f'<div class="field rise{cls}"><label><{tag} name="{n}" id="f-{n}" placeholder=" " required aria-describedby="e-{n}" {extra}>{"</textarea>" if tag == "textarea" else ""}'
+                                              f'<span>{a[n]}</span><i aria-hidden="true"></i></label><p class="err" id="e-{n}"></p></div>')
+    body = f"""<section class="talk">
+  <div class="person rise">
+    <div class="portrait"><img src="/media/img/portrait.jpg" width="560" height="560" alt="{t['talk_alt']}" fetchpriority="high"></div>
+    <p class="who-is"><strong>Sandrine Lessard</strong><span>{t['role']}</span></p>
+    <p class="mail"><a href="mailto:{EMAIL}">{EMAIL}</a><button type="button" class="copy" data-copy="{EMAIL}" data-done="{t['copied']}">{t['copy']}</button></p>
+  </div>
+  <form id="form" action="{FORM_ENDPOINT or 'mailto:' + EMAIL}" method="post" data-endpoint="{FORM_ENDPOINT}" data-to="{EMAIL}" data-subject="{t['subject']}" data-need="{js(t['need'])}" data-status="{js(t['status'])}" data-topics="{js(t['topics'])}" data-fail="{t['fail']}">
+    <div class="talk-head rise">
+      <div><h1>{t['start']}<span class="comma" aria-hidden="true">,</span><span class="to" aria-hidden="true"></span></h1>
+      <p class="rule" aria-hidden="true"><span>{t['rule'][0]}</span><i></i><span>{t['rule'][1]}</span></p></div>
+    </div>
+    <div class="fields">
+      {field("first", "input", 'autocomplete="given-name"')}
+      {field("last", "input", 'autocomplete="family-name"')}
+      {field("email", "input", 'type="email" autocomplete="email" inputmode="email"', " wide")}
+      {field("message", "textarea", 'rows="5"', " wide")}
+    </div>
+    <p class="status" role="status"><i aria-hidden="true"></i><span>{t['status'][4]}</span></p>
+    <button type="submit" class="btn">{t['send']}</button>
+    <div class="sent" hidden>
+      <h2 tabindex="-1" data-thanks="{t['thanks']}"></h2>
+      <p data-mail="{t['mail_note']}" data-ok="{t['sent']}"></p>
+      <div><button type="button" class="btn" data-copy="" data-done="{t['copied']}">{t['copy_msg']}</button> <button type="button" class="edit">{t['edit']}</button></div>
+    </div>
   </form>
-</dialog>"""
+</section>"""
+    page(l, url(l, "@contact")[1:] + "index.html", f"{t['contact']} | SAND Productions", t["desc"], body, slug="@contact", cls="talk-page")
 
 
 def finale(l, s):
@@ -190,7 +214,7 @@ def finale(l, s):
   {scene(s)}
   <div class="contact-text">
     <h2 class="rise">{t['contact_h']}</h2>
-    <a class="btn rise" href="mailto:{EMAIL}" data-ask>{t['start']}</a>
+    <a class="btn rise" href="{url(l, '@contact')}">{t['start']}</a>
   </div>
 </section>"""
 
@@ -233,7 +257,7 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
   <nav id="menu">
     <a href="{url(l, '@work')}"{cur('@work')}>{t['work']}</a>
     <a href="{url(l, '@about')}"{cur('@about')}>{t['about']}</a>
-    <a href="{home}#contact" data-ask>{t['contact']}</a>
+    <a href="{url(l, '@contact')}"{cur('@contact')}>{t['contact']}</a>
     <a href="{alt}" hreflang="{t['other']}" lang="{t['other']}">{t['other_label']}</a>
   </nav>
 </header>
@@ -246,14 +270,12 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
     <div>
     <a href="{url(l, '@work')}"{cur('@work')}>{t['work']}</a>
     <a href="{url(l, '@about')}"{cur('@about')}>{t['about']}</a>
-    <a href="{home}#contact" data-ask>{t['contact']}</a>
+    <a href="{url(l, '@contact')}"{cur('@contact')}>{t['contact']}</a>
     <a href="{INSTAGRAM}">Instagram</a>
     </div>
-    <a class="foot-mail" href="mailto:{EMAIL}">{EMAIL}</a>
   </nav>
   <p><span>© {YEAR}</span> <span>SAND Productions,</span> <span>Montréal</span></p>
 </footer>
-{sheet(l)}
 <script src="/assets/site.js?v={ver("site.js")}" defer></script>
 </body>
 </html>
@@ -340,7 +362,7 @@ ACTION = [
     ("arrivee", True, dict(fr="À la ligne d’arrivée", en="At the finish line"), dict(fr="Sandrine attend une athlète à l’arrivée de l’Ironman 70.3", en="Sandrine waiting for an athlete at the Ironman 70.3 finish")),
     ("route", True, dict(fr="Sur la route", en="On the road"), dict(fr="Sandrine, accroupie sur la route, filme une cycliste qui passe", en="Sandrine crouching on the road, filming a passing cyclist")),
     ("piste", True, dict(fr="Sur la piste", en="On the track"), dict(fr="Sandrine court sur une piste d’athlétisme en filmant un coureur", en="Sandrine running on a track while filming a runner")),
-    ("entrevue", True, dict(fr="En entrevue", en="In an interview"), dict(fr="Sandrine mène une entrevue, assise près des caméras", en="Sandrine leading an interview, seated beside the cameras")),
+    ("entrevue", True, dict(fr="En entrevue", en="During an interview"), dict(fr="Sandrine mène une entrevue, assise près des caméras", en="Sandrine leading an interview, seated beside the cameras")),
     ("bateau", True, dict(fr="En mer", en="At sea"), dict(fr="Sandrine filme à bord d’un bateau lancé à pleine vitesse, lunettes de protection sur les yeux", en="Sandrine shooting aboard a speeding boat, goggles on")),
 ]
 
@@ -363,26 +385,48 @@ def action(l):
 </section>"""
 
 
+def wordmark():
+    """Le logo officiel « SAND » sans symbole (assets/wordmark-beige.svg), une lettre par tracé pour les faire monter une à une."""
+    paths = re.findall(r'<path[^>]* d="([^"]+)"', (ROOT / "assets/wordmark-beige.svg").read_text())
+    a, s, d, n = paths  # ordre des lettres dans le fichier d'origine
+    return ('<svg viewBox="100 98 1802 320" role="img" aria-label="SAND Productions">'
+            + "".join(f'<path style="--i:{i}" d="{p}"/>' for i, p in enumerate((s, a, n, d))) + "</svg>")
+
+
 def about(l):
     t = T[l]
-    first, last = t["about_name"].split(" ")
-    back = "".join(
-        f'\n    <div class="bg"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/action/{n}.jpg"><img src="/media/action/{n}-l.jpg" alt=""></picture>'
-        f'<video muted playsinline loop preload="none" data-src="/media/action/{n}-l.mp4" data-m="/media/action/{n}.mp4" aria-hidden="true" tabindex="-1"></video></div>'
-        for n in ("entrevue", "piste", "arrivee"))
-    words = " ".join(f"<span>{w}</span>" for w in t["about_big"])
-    body = f"""<section class="intro" data-track data-step="0">
-  <div class="pin">
-    <div class="still on"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/media/action/mer.jpg"><img src="/media/action/mer-l.jpg" alt="{t['about_alt']}" fetchpriority="high"></picture></div>{back}
-    <div class="intro-name"><h1><span>{first}</span> <span>{last}</span></h1><p>{t['about_role']}</p></div>
-    <div class="intro-words"><h2>{words}</h2><p>{t['about_line']}</p></div>
+    words = t["us"][0].split()
+    line = " ".join(f'<span style="--i:{i / len(words):.3f}">{w}</span>' for i, w in enumerate(words))
+    panes = "\n".join(
+        f"""      <li class="pane{' on' if i == 0 else ''}" style="--x:{x}">
+        {scene(s)}
+        <div class="pane-text"><h3><button type="button" aria-expanded="{'true' if i == 0 else 'false'}">{a}</button></h3>
+          <div class="pane-more"><div><p>{p}</p><a class="btn" href="{url(l, '@contact')}?projet={k}">{ask}</a></div></div></div>
+      </li>""" for i, (s, x, (a, p), ask, k) in enumerate(zip(("harricana", "emma-deguara", "arcteryx"), ("54%", "18%", "72%"), t["do"], t["do_ask"], t["topics"])))
+    body = f"""<section class="who" data-track>
+  <div class="who-pin">
+    {scene("sandrine").replace('alt="" loading="lazy"', f'alt="{t["about_alt"]}" fetchpriority="high"')}
+    <div class="who-text">
+      <h1>{wordmark()}</h1>
+      <p class="who-line">{line}</p>
+      <p class="who-place">{t['us'][1]}</p>
+    </div>
+  </div>
+</section>
+
+<section class="offer" data-track>
+  <div class="offer-pin">
+    <h2>{t['do_label']}</h2>
+    <ul class="panes">
+{panes}
+    </ul>
   </div>
 </section>
 
 {action(l)}
 
-{finale(l, "borealys")}"""
-    page(l, url(l, "@about")[1:] + "index.html", f"{t['about']} | SAND Productions", t["about_desc"], body, slug="@about", image="sandrine", cls="about-page")
+{finale(l, "aventure")}"""
+    page(l, url(l, "@about")[1:] + "index.html", f"{t['about']} | SAND Productions", t["about_desc"], body, slug="@about", image="founder", cls="about-page")
 
 
 def reel(l, f):
@@ -424,7 +468,7 @@ def work(l):
   <div class="strips" aria-hidden="true">{"".join(strip(f["slug"]) for f in FILMS)}</div>
   <div class="end-text">
     <h2><span>{t['story'][0]}</span> <span>{t['story'][1]}</span></h2>
-    <a class="btn" href="{t['home']}#contact" data-ask>{t['cta']}</a>
+    <a class="btn" href="{url(l, '@contact')}">{t['cta']}</a>
   </div>
 </section>
 <dialog class="cinema" id="cinema"><button type="button" class="x" aria-label="{t['close']}"></button><div class="screen"></div><div class="tabs"></div></dialog>"""
@@ -454,13 +498,14 @@ for lang in T:
     home(lang)
     work(lang)
     about(lang)
+    contact(lang)
     for fl in FILMS:
         moved(lang, fl)
 
 t = T["fr"]
 page("fr", "404.html", "SAND Productions", t["notfound"],
      f'<section class="lost"><h1>{t["notfound"]}</h1><p lang="en">{T["en"]["notfound"]}</p><p><a class="btn" href="/">{t["gohome"]}</a></p></section>', cls="inner")
-urls = [url(l, x) for l in T for x in (None, "@work", "@about")]
+urls = [url(l, x) for l in T for x in (None, "@work", "@about", "@contact")]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
