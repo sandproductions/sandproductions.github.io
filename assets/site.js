@@ -336,3 +336,21 @@ if (form) {
   });
   update();
 }
+
+/* Une page gardée en mémoire par le navigateur se met à jour toute seule : on compare avec la version en ligne,
+   et on recharge une seule fois si elle a changé (jamais après que la personne a commencé à défiler ou à écrire) */
+const refresh = async () => {
+  try {
+    const mark = d => (d.querySelector('meta[name="version"]') || {}).content || '';
+    const r = await fetch(location.pathname, { cache: 'no-cache' });
+    if (!r.ok) return;
+    const live = mark(new DOMParser().parseFromString(await r.text(), 'text/html'));
+    if (!live || live === mark(document) || sessionStorage.getItem('version') === live) return;
+    if (scrollY > 40 || document.querySelector('.top.open') || [...document.querySelectorAll('input, textarea')].some(f => f === document.activeElement || (f.type !== 'hidden' && f.value !== f.defaultValue))) return;
+    sessionStorage.setItem('version', live);
+    location.reload();
+  } catch { /* hors ligne : on garde la page telle quelle */ }
+};
+refresh();
+addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

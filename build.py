@@ -245,6 +245,7 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:image" content="{DOMAIN}/media/img/{image}.jpg">
 <meta name="theme-color" content="#283323">
+<meta name="version" content="@@VERSION@@">
 <link rel="icon" href="/assets/icon-beige.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={ver("style.css")}">
@@ -285,6 +286,7 @@ def page(l, path, title, desc, body, slug=None, image="noemie-bouchard", cls="")
     out.parent.mkdir(parents=True, exist_ok=True)
     if l == "fr":  # espace insécable avant : ? ! ; pour ne jamais les laisser seuls en début de ligne
         html = re.sub(r">[^<]+<", lambda m: re.sub(r"(?<=\S) (?=[:?!;](?:\s|<|$))", "\u00a0", m[0]), html)
+    html = html.replace("@@VERSION@@", hashlib.md5(html.encode()).hexdigest()[:8])  # voir refresh() dans site.js
     out.write_text(html, encoding="utf-8")
 
 
